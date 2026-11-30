@@ -123,7 +123,10 @@ export class BitacoraService {
         .find()
         .sort({ createdAt: -1, _id: -1 })
         .limit(10)
-        .populate('usuario')
+        .populate({
+          path: 'usuario',
+          select: 'nombre apellidoP apellidoM perfilFoto',
+        })
         .lean();
 
       return ApiResponse.success(

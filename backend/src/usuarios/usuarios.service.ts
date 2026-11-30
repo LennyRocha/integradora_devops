@@ -231,7 +231,21 @@ export class UsuariosService implements ICrudRepository {
 
       this.logger.info('Usuario creado correctamente');
 
-      return ApiResponse.success(data, 'Usuario creado correctamente', 201);
+      const usuarioResponse = {
+        id: data._id.toString(),
+        nombre: data.nombre,
+        apellidoP: data.apellidoP,
+        apellidoM: data.apellidoM,
+        correo: data.correo,
+        rol: data.rol,
+        perfil_foto: data.perfilFoto,
+      };
+
+      return ApiResponse.success(
+        usuarioResponse,
+        'Usuario creado correctamente',
+        201,
+      );
     } catch (error) {
       this.logger.error({ err: error }, 'Error al crear el usuario');
       handleError(error);
@@ -283,7 +297,20 @@ export class UsuariosService implements ICrudRepository {
         ipOrigen: ip,
       });
 
-      return ApiResponse.success(data, 'Usuario actualizado correctamente');
+      const usuarioResponse = {
+        id: data._id.toString(),
+        nombre: data.nombre,
+        apellidoP: data.apellidoP,
+        apellidoM: data.apellidoM,
+        correo: data.correo,
+        rol: data.rol,
+        perfil_foto: data.perfilFoto,
+      };
+
+      return ApiResponse.success(
+        usuarioResponse,
+        'Usuario actualizado correctamente',
+      );
     } catch (error) {
       this.logger.error({ err: error }, 'Error al actualizar el usuario');
       handleError(error);
@@ -354,22 +381,12 @@ export class UsuariosService implements ICrudRepository {
   async findProfile(user: AccessTokenClaims) {
     try {
       this.logger.info('Obteniendo el perfil de un usuario');
-      const data = await this.usuarioModel.findById(user.sub);
+      const data = await this.usuarioModel.findById(user.sub, { contra: 0 });
       if (!data) {
         throw new NotFoundException('Usuario no encontrado');
       }
-      const response = {
-        _id: data?._id,
-        nombre: data?.nombre,
-        apellidoP: data?.apellidoP,
-        apellidoM: data?.apellidoM,
-        correo: data?.correo,
-        telefono: data?.telefono,
-        rol: data?.rol,
-        perfilFoto: data?.perfilFoto,
-        status: data?.status,
-      };
-      return ApiResponse.success(response, 'Perfil obtenido correctamente');
+
+      return ApiResponse.success(data, 'Perfil obtenido correctamente');
     } catch (error) {
       this.logger.error(
         { err: error },
@@ -436,7 +453,7 @@ export class UsuariosService implements ICrudRepository {
             updatedBy: user.sub,
             ...(uploaded && { perfilFoto: uploaded }),
           },
-          { new: true, runValidators: true },
+          { new: true, runValidators: true, select: { contra: 0 } },
         );
         if (!data) {
           if (uploaded) {
@@ -487,19 +504,32 @@ export class UsuariosService implements ICrudRepository {
   ) {
     try {
       this.logger.info('Actualizando contraseña de usuario');
-      const hashedPassword = await this.hasher.hash(payload.contra);
-      const data = await this.usuarioModel.findByIdAndUpdate(
-        user.sub,
-        {
-          contra: hashedPassword,
-          updatedBy: user.sub,
-        },
-        { new: true, runValidators: true },
-      );
 
-      if (!data) {
+      const usuario = await this.usuarioModel
+        .findById(user.sub)
+        .select('+contra');
+
+      if (!usuario) {
         throw new NotFoundException('Usuario no encontrado');
       }
+
+      // Verificar contraseña actual
+      const isValid = await this.hasher.verify(
+        usuario.contra,
+        payload.contraVieja,
+      );
+
+      if (!isValid) {
+        throw new BussinessException('La contraseña actual es incorrecta');
+      }
+
+      // Generar nuevo hash
+      const hashedPassword = await this.hasher.hash(payload.contraNueva);
+
+      usuario.contra = hashedPassword;
+      usuario.updatedBy = new Types.ObjectId(user.sub);
+
+      await usuario.save();
 
       await this.auditService.auditar({
         usuario: new Types.ObjectId(user.sub),
@@ -508,12 +538,26 @@ export class UsuariosService implements ICrudRepository {
         ipOrigen: ip,
       });
 
-      return ApiResponse.success(data, 'Contraseña actualizada correctamente');
+      const usuarioResponse = {
+        id: usuario._id.toString(),
+        nombre: usuario.nombre,
+        apellidoP: usuario.apellidoP,
+        apellidoM: usuario.apellidoM,
+        correo: usuario.correo,
+        rol: usuario.rol,
+        perfil_foto: usuario.perfilFoto,
+      };
+
+      return ApiResponse.success(
+        usuarioResponse,
+        'Contraseña actualizada correctamente',
+      );
     } catch (error) {
       this.logger.error(
         { err: error },
         'Error al actualizar la contraseña del usuario',
       );
+
       handleError(error);
     }
   }

@@ -149,10 +149,10 @@ export class UsuariosController {
     return this.service.update(id, payload, user, ip);
   }
 
-  @HasRol(['administrador'])
+  @HasRol(['todos'])
   @ApiBearerAuth()
   @ApiOperation({
-    summary: 'Actualizar contraseña de un usuario desde administración',
+    summary: 'Actualizar contraseña de un usuario desde su perfil',
   })
   @Patch('password')
   patchPassword(

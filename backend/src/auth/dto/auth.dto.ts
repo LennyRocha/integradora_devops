@@ -77,5 +77,27 @@ export class UpdatePasswordDto {
         'La contraseña del usuario debe tener al menos 8 caracteres, incluyendo una letra mayúscula, una letra minúscula, un número y un símbolo',
     },
   )
-  contra!: string;
+  contraNueva!: string;
+
+  @ApiProperty({ example: 'josePASS123$' })
+  @IsNotEmpty({
+    message: 'La contraseña es obligatoria',
+  })
+  @MaxLength(12, {
+    message: 'La contraseña no puede tener más de 12 caracteres',
+  })
+  @IsStrongPassword(
+    {
+      minLength: 8,
+      minLowercase: 1,
+      minUppercase: 1,
+      minNumbers: 1,
+      minSymbols: 1,
+    },
+    {
+      message:
+        'La contraseña del usuario debe tener al menos 8 caracteres, incluyendo una letra mayúscula, una letra minúscula, un número y un símbolo',
+    },
+  )
+  contraVieja!: string;
 }
