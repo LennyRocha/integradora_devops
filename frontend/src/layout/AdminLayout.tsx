@@ -1,0 +1,130 @@
+/* eslint-disable react-hooks/set-state-in-effect */
+import { AnimatePresence } from "framer-motion";
+import React from "react";
+import useWatchResize from "../hooks/useWatchResize";
+import AdminMobileSidebar from "../components/AdminMobileSidebar";
+import AdminSidebar from "../components/AdminSidebar";
+import AdminHeader from "../components/AdminHeader";
+import { Outlet } from "react-router-dom";
+
+export default function AdminLayout() {
+  const isLg = useWatchResize({
+    pixeles: 1024,
+    metrica: "min",
+  });
+
+  const [popoverOpen, setPopoverOpen] =
+    React.useState(false);
+  const [sidebarOpen, setSidebarOpen] =
+    React.useState(true);
+  const [dropdownVisible, setDropdownVisible] =
+    React.useState(false);
+
+  React.useEffect(() => {
+    const handleClickPopoverOutside = (
+      event: MouseEvent,
+    ) => {
+      const navElement = document.getElementById("nav");
+      const menuButton =
+        document.getElementById("toggle-menu");
+      const target = event.target as Node;
+
+      if (
+        navElement &&
+        !navElement.contains(target) &&
+        !menuButton?.contains(target)
+      ) {
+        setPopoverOpen(false);
+      }
+    };
+
+    document.addEventListener(
+      "mousedown",
+      handleClickPopoverOutside,
+    );
+
+    return () => {
+      document.removeEventListener(
+        "mousedown",
+        handleClickPopoverOutside,
+      );
+    };
+  }, []);
+  React.useEffect(() => {
+    const handleClickDropdownOutside = (
+      event: MouseEvent,
+    ) => {
+      const dd = document.getElementById("user_dd");
+      const target = event.target as Node;
+
+      if (dd && !dd.contains(target)) {
+        setDropdownVisible(false);
+      }
+    };
+
+    document.addEventListener(
+      "mousedown",
+      handleClickDropdownOutside,
+    );
+
+    return () => {
+      document.removeEventListener(
+        "mousedown",
+        handleClickDropdownOutside,
+      );
+    };
+  }, []);
+  React.useEffect(() => {
+    if (sidebarOpen && !isLg) {
+      setSidebarOpen(false);
+    }
+    if (popoverOpen && isLg) {
+      setPopoverOpen(false);
+    }
+  }, [isLg, popoverOpen, sidebarOpen]);
+  React.useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setPopoverOpen(false);
+        setSidebarOpen(false);
+        setDropdownVisible(false);
+      }
+    };
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  return (
+    <main
+      className="w-full h-dvh flex flex-col gap-2 overflow-hidden relative"
+      aria-label="Navegación principal admin"
+    >
+      <AnimatePresence>
+        {popoverOpen && (
+          <AdminMobileSidebar
+            togglePopover={setPopoverOpen}
+          />
+        )}
+      </AnimatePresence>
+      <section className="flex-1 min-h-0 flex flex-row">
+        <AnimatePresence>
+          {sidebarOpen && <AdminSidebar />}
+        </AnimatePresence>
+        <div className="flex-1 min-w-0 min-h-0 flex flex-col">
+          <AdminHeader
+            setSidebarOpen={setSidebarOpen}
+            setPopoverOpen={setPopoverOpen}
+            setDropdownVisible={setDropdownVisible}
+            dropdownVisible={dropdownVisible}
+          />
+          <div className="flex-1 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden max-w-7xl mx-auto w-full">
+            <Outlet />
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
