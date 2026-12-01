@@ -340,7 +340,7 @@ export default function Perfil() {
                 )}
               />
             </div>
-            <div className="flex w-full min-sm:justify-end max-sm:justify-center items-center">
+            <div className="flex w-full min-sm:justify-end max-sm:justify-center items-center mb-4">
               <Button
                 fullWidth={isSm}
                 disabled={!isDirty || !canEdit || !isValid}
