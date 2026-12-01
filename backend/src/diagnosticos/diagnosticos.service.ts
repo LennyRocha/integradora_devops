@@ -105,6 +105,7 @@ export class DiagnosticosService {
           modified: true,
           ordenId: orden._id,
           diagnosticoId: savedDiagnostico._id,
+          by: user.email,
         },
         'orden.diagnostico',
       );
@@ -157,7 +158,12 @@ export class DiagnosticosService {
 
       this.sseService.emmit(
         'ordenes',
-        { modified: true, ordenId: id, diagnosticoId: diagnostico._id },
+        {
+          modified: true,
+          ordenId: id,
+          diagnosticoId: diagnostico._id,
+          by: user.email,
+        },
         'orden.diagnostico',
       );
 

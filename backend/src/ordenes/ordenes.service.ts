@@ -384,7 +384,7 @@ export class OrdenesService {
       const savedOrden = await newOrden.save();
       await this.auditService.auditar({
         usuario: new Types.ObjectId(user.sub),
-        accion: `Creación de usuario ${savedOrden._id.toString()} por ${user.sub}`,
+        accion: `Creación de órden de servicio ${savedOrden._id.toString()} por ${user.sub}`,
         tipo: 'INSERT',
         ipOrigen: ip,
       });
@@ -472,7 +472,7 @@ export class OrdenesService {
 
       this.sseService.emmit(
         'ordenes',
-        { modified: true, ordenId: id },
+        { modified: true, ordenId: id, by: user.email },
         'orden.modificada',
       );
 
@@ -566,7 +566,7 @@ export class OrdenesService {
       } else {
         this.sseService.emmit(
           'ordenes',
-          { id, newEstado: payload.estado },
+          { ordenId: id, newEstado: payload.estado, by: user.email },
           'orden.estado',
         );
       }
@@ -676,7 +676,7 @@ export class OrdenesService {
 
       this.sseService.emmit(
         'ordenes',
-        { modified: true, ordenId: id },
+        { modified: true, ordenId: id, by: user.email },
         'orden.modificada',
       );
 
@@ -730,7 +730,7 @@ export class OrdenesService {
 
       this.sseService.emmit(
         'ordenes',
-        { modified: true, ordenId: id },
+        { modified: true, ordenId: id, by: user.email },
         'orden.modificada',
       );
 
@@ -805,7 +805,7 @@ export class OrdenesService {
       //Emite el evento y el frontend reacciona solo si el mecanico fue asignado a la orden, de lo contrario no hace nada
       this.sseService.emmit(
         'ordenes',
-        { orden: id, mecanicos: emails },
+        { orden: id, mecanicos: emails, by: user.email },
         'orden.mecanicos',
       );
 
@@ -818,7 +818,7 @@ export class OrdenesService {
     } catch (error) {
       this.logger.error(
         { err: error },
-        'Error al actualizar el estado del usuario',
+        'Error al actualizar el estado de la órden y asignar mecánicos',
       );
       handleError(error);
     }
@@ -864,7 +864,7 @@ export class OrdenesService {
 
       this.sseService.emmit(
         'ordenes',
-        { modified: true, ordenId: id },
+        { modified: true, ordenId: id, by: user.email },
         'orden.modificada',
       );
 

@@ -45,7 +45,7 @@ export class OrdenesController {
     return this.service.findAll(query);
   }
 
-  @HasRol(['administrador', 'recepcionista'])
+  @HasRol(['mecanico'])
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Consultar lista de órdenes para administración' })
   @Get('mecanico/:mecanicoId')
