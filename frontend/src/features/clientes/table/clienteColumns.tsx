@@ -7,6 +7,7 @@ import type { ClienteVehiculoType } from "../../ordenes/types/ClienteVehiculo";
 export const clienteColumns = (
   openVehiculoModal: (
     vehiculos: ClienteVehiculoType[],
+    clienteId: string
   ) => void,
 ) =>
   [
@@ -36,7 +37,7 @@ export const clienteColumns = (
       cell: (row) => (
         <CustomLink
           to={""}
-          onClick={() => openVehiculoModal(row.vehiculos)}
+          onClick={() => openVehiculoModal(row.vehiculos, row._id)}
           disabled={row.vehiculos.length === 0}
         >
           {row.vehiculos.length} Vehículos

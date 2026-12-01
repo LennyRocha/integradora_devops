@@ -27,6 +27,6 @@ export const VehiculoClienteZod = z.object({
   vehiculo: z.string(), //ObjectId de la colección de vehículos
 });
 
-export type VehiculoClienteForm = z.infer<typeof VehiculoClienteZod>;
+export type VehiculoClienteAddForm = z.infer<typeof VehiculoClienteZod>;
 
-export type VehiculoClienteUpdateForm = Partial<VehiculoClienteForm>;
+export type VehiculoClienteUpdateForm = Partial<VehiculoClienteAddForm>;

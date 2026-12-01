@@ -1,3 +1,4 @@
+import { Edit } from "lucide-react";
 import Button from "../../../ui/Button";
 import ListItem from "../../../ui/ListItem";
 import Modal from "../../../ui/Modal";
@@ -7,12 +8,14 @@ type Props = {
   open: boolean;
   close: () => void;
   vehiculosCliente: ClienteVehiculoType[] | null;
+  setVehicle: (vehiculo: ClienteVehiculoType) => void;
 };
 
 export default function VehiculosClientModal({
   open,
   close,
   vehiculosCliente,
+  setVehicle,
 }: Readonly<Props>) {
   return (
     <Modal
@@ -34,6 +37,11 @@ export default function VehiculosClientModal({
                   subtitle={`Categoría: ${vehiculo.vehiculo.tipo.tipo} | Color: ${vehiculo.color}`}
                   textComplement={vehiculo.placas}
                   description={vehiculo.detallesReferencia}
+                  rightContent={
+                    <Button iconButton onClick={() => setVehicle(vehiculo)}>
+                      <Edit size={18} />
+                    </Button>
+                  }
                 />
               </li>
             ))}

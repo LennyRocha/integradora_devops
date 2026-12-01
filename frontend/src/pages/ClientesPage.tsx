@@ -27,6 +27,7 @@ import { AnimatePresence } from "framer-motion";
 import type { ClienteVehiculoType } from "../features/ordenes/types/ClienteVehiculo";
 import VehiculosClientModal from "../features/clientes/components/VehiculosClientModal";
 import type { PageProps } from "../types/PageProps";
+import ModifyClienteVehiculoModal from "../features/clientes/components/ModifiyClientVehicleModal";
 
 export default function ClientesPage({
   bread,
@@ -111,27 +112,49 @@ export default function ClientesPage({
   const closeStatusModal = React.useCallback(() => {
     setStatusId(undefined);
   }, []);
+  //Estados para modificar un vehiculo de un cliente
+  const [clienteIdForVehicle, setClienteIdForVehicle] =
+    React.useState<string | undefined>(undefined);
+  const [vehicle, setVehicle] = React.useState<
+    ClienteVehiculoType | undefined
+  >(undefined);
   //Estados para consultar los vehiculos de un cliente
   const [vehiculosCliente, setVehiculosCliente] =
     React.useState<ClienteVehiculoType[] | null>(null);
   const [vehiculosModalOpen, setVehiculosModalOpen] =
     React.useState(false);
   const openVehiculosModal = React.useCallback(
-    (vehiculos: ClienteVehiculoType[]) => {
+    (
+      vehiculos: ClienteVehiculoType[],
+      clienteId: string,
+    ) => {
       setVehiculosCliente(vehiculos);
       setVehiculosModalOpen(true);
+      setClienteIdForVehicle(clienteId);
     },
     [],
   );
   const closeVehiculosModal = React.useCallback(() => {
     setVehiculosModalOpen(false);
     setVehiculosCliente(null);
+    setClienteIdForVehicle(undefined);
   }, []);
+  const setVehicleCallback = React.useCallback(
+    (vehiculo: ClienteVehiculoType) => {
+      setVehicle(vehiculo);
+      setVehiculosModalOpen(false);
+    },
+    [],
+  );
   React.useEffect(() => {
     return () => {
       setClientId(undefined);
       setAddModalOpen(false);
       setStatusId(undefined);
+      setVehicle(undefined);
+      setClienteIdForVehicle(undefined);
+      setVehiculosCliente(null);
+      setVehiculosModalOpen(false);
     };
   }, []);
   //Renderizado de la pagina de clientes
@@ -275,7 +298,21 @@ export default function ClientesPage({
         open={vehiculosModalOpen}
         close={closeVehiculosModal}
         vehiculosCliente={vehiculosCliente}
+        setVehicle={setVehicleCallback}
       />
+      <AnimatePresence>
+        {vehicle && clienteIdForVehicle && (
+          <ModifyClienteVehiculoModal
+            vehic={vehicle}
+            open={true}
+            close={() => {
+              setVehicle(undefined);
+              setClienteIdForVehicle(undefined);
+            }}
+            clienteId={clienteIdForVehicle ?? null}
+          />
+        )}
+      </AnimatePresence>
     </AutoSkeleton>
   );
 }
