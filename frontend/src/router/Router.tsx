@@ -17,6 +17,8 @@ import BitacoraPage from "../pages/BitacoraPage";
 import ClientesPage from "../pages/ClientesPage";
 import DashboardPage from "../pages/DashboardPage";
 import { roleBread } from "../utils/roleBread";
+import OrdenDetailsPage from "../pages/OrdenDetailsPage";
+import OrdenNewPage from "../pages/OrdenNewPage";
 
 export default function AppRouter() {
   return (
@@ -124,7 +126,26 @@ export default function AppRouter() {
               <ProtectedRoute
                 title="Detallles de órden"
                 rol="administrador"
-                component={<div>Detallles de órden</div>}
+                component={
+                  <OrdenDetailsPage
+                    bread={roleBread.mecanico}
+                  />
+                }
+              />
+            }
+          />
+          <Route
+            path="ordenes/nueva"
+            caseSensitive
+            element={
+              <ProtectedRoute
+                title="Nueva órden de servicio"
+                rol="administrador"
+                component={
+                  <OrdenNewPage
+                    bread={roleBread.administrador}
+                  />
+                }
               />
             }
           />
@@ -185,7 +206,26 @@ export default function AppRouter() {
               <ProtectedRoute
                 title="Detallles de órden"
                 rol="recepcionista"
-                component={<div>Detallles de órden</div>}
+                component={
+                  <OrdenDetailsPage
+                    bread={roleBread.recepcionista}
+                  />
+                }
+              />
+            }
+          />
+          <Route
+            path="ordenes/nueva"
+            caseSensitive
+            element={
+              <ProtectedRoute
+                title="Nueva órden de servicio"
+                rol="recepcionista"
+                component={
+                  <OrdenNewPage
+                    bread={roleBread.recepcionista}
+                  />
+                }
               />
             }
           />
@@ -212,7 +252,11 @@ export default function AppRouter() {
               <ProtectedRoute
                 title="Detallles de órden"
                 rol="mecanico"
-                component={<div>Detallles de órden</div>}
+                component={
+                  <OrdenDetailsPage
+                    bread={roleBread.mecanico}
+                  />
+                }
               />
             }
           />

@@ -11,6 +11,7 @@ import Button from "../../../ui/Button";
 import useWatchResize from "../../../hooks/useWatchResize";
 import { MediumInput } from "../../../ui/Inputs";
 import apiProtected from "../../../api/ApiProtected";
+import AnimatedSection from "../../../ui/AnimatedSection";
 
 export default function UpdatePasswordSection() {
   const isSm = useWatchResize({
@@ -66,7 +67,10 @@ export default function UpdatePasswordSection() {
   };
 
   return (
-    <section className="flex flex-col gap-2 w-full justify-center items-start">
+    <AnimatedSection
+      delay={0.5}
+      className="flex flex-col gap-2 w-full justify-center items-start"
+    >
       <h4>Seguridad</h4>
       <span className="text-sm text-surface-400 w-full block text-left">
         Actualizar contraseña
@@ -138,6 +142,6 @@ export default function UpdatePasswordSection() {
           Actualizar
         </Button>
       </div>
-    </section>
+    </AnimatedSection>
   );
 }

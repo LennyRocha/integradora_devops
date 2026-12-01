@@ -6,6 +6,10 @@ import AdminMobileSidebar from "../components/AdminMobileSidebar";
 import AdminSidebar from "../components/AdminSidebar";
 import AdminHeader from "../components/AdminHeader";
 import { Outlet } from "react-router-dom";
+import useSSE from "../hooks/useSSE";
+import ToastAccion from "../ui/ToastAccion";
+import toast from "react-hot-toast";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function AdminLayout() {
   const isLg = useWatchResize({
@@ -19,6 +23,43 @@ export default function AdminLayout() {
     React.useState(true);
   const [dropdownVisible, setDropdownVisible] =
     React.useState(false);
+
+  const audio = new Audio("/sounds/audio.wav");
+  const client = useQueryClient();
+  useSSE({
+    url: "/sse/ordenes",
+    onopen() {
+      console.log("SSE connection opened");
+    },
+    onmessage(msg) {
+      if (msg.data) {
+        const data = JSON.parse(msg.data);
+        toast.custom((t) => (
+          <ToastAccion
+            t={t}
+            title="Nueva órden de servicio"
+            body="Se registró una nueva órden de servicio"
+            icono="sticky-note"
+            closeText="Ver"
+            onPress={() =>
+              navigation.navigate("/admin/ordenes")
+            }
+          />
+        ));
+        audio.play().catch(console.error);
+        client
+          .invalidateQueries({ queryKey: ["ordenes"] })
+          .catch(console.error);
+        console.log("SSE message received:", data);
+      }
+    },
+    onerror(err) {
+      console.error("SSE error:", err);
+    },
+    onclose() {
+      console.log("SSE connection closed");
+    },
+  });
 
   React.useEffect(() => {
     const handleClickPopoverOutside = (

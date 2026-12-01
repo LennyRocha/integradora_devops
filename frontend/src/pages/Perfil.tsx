@@ -23,6 +23,7 @@ import useWatchResize from "../hooks/useWatchResize";
 import Button from "../ui/Button";
 import ProfilePhotoField from "../features/users/ui/ProfilePhotoField";
 import UpdatePasswordSection from "../features/users/components/UpdatePasswordSection";
+import AnimatedSection from "../ui/AnimatedSection";
 
 export default function Perfil() {
   const isSm = useWatchResize({
@@ -212,7 +213,7 @@ export default function Perfil() {
             onClick: () => setCanEdit((prev) => !prev),
           }}
         />
-        <section className="flex flex-row gap-4 w-full max-md:flex-col mt-4">
+        <AnimatedSection className="flex flex-row gap-4 w-full max-md:flex-col mt-4">
           <article className="flex flex-col gap-2 items-center justify-start max-md:w-full">
             <Controller
               name="perfilFoto"
@@ -350,7 +351,7 @@ export default function Perfil() {
               </Button>
             </div>
           </article>
-        </section>
+        </AnimatedSection>
         <UpdatePasswordSection />
       </main>
     </AutoSkeleton>
