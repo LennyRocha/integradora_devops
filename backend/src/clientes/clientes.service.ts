@@ -17,12 +17,15 @@ import { VehiculosService } from 'src/vehiculos/vehiculos.service';
 import { DashboardEvent } from 'src/dashboard/interfaces/dashboard-event';
 import { DashboardService } from 'src/dashboard/dashboard.service';
 import { CreateClientVehicleDto } from './dto/create-client-vehicle.dto';
+import { ClienteVehiculo } from './entity/cliente-vehiculo.schema';
 
 @Injectable()
 export class ClientesService {
   constructor(
     @InjectModel(Cliente.name)
     private readonly clienteModel: Model<Cliente>,
+    @InjectModel(ClienteVehiculo.name)
+    private readonly clienteVehiculoModel: Model<ClienteVehiculo>,
     @InjectPinoLogger(ClientesService.name)
     private readonly logger: PinoLogger,
     private readonly auditService: BitacoraService,
@@ -43,6 +46,13 @@ export class ClientesService {
             ? { nombre: { $regex: query, $options: 'i' }, status: true }
             : { status: true },
         )
+        .populate({
+          path: 'vehiculos.vehiculo',
+          populate: {
+            path: 'tipo',
+            select: 'tipo',
+          },
+        })
         .exec();
       return ApiResponse.success(data, 'clientes obtenidos correctamente');
     } catch (error) {
@@ -302,6 +312,15 @@ export class ClientesService {
       if (!client) {
         throw new NotFoundException('cliente no encontrado');
       }
+
+      const placas = payload.placas.trim().toUpperCase();
+      const existByPlacas = await this.clienteModel.exists({
+        'vehiculos.placas': placas,
+      });
+      if (existByPlacas) {
+        throw new BussinessException('Ya existe un vehículo con esas placas');
+      }
+
       const vehicle = {
         ...payload,
         createdBy: new Types.ObjectId(user.sub),
@@ -355,6 +374,14 @@ export class ClientesService {
 
       if (!vehicle) {
         throw new NotFoundException('Vehículo no encontrado para este cliente');
+      }
+
+      const existByPlacas = await this.clienteVehiculoModel.exists({
+        placas: payload.placas,
+        _id: { $ne: vehicleId },
+      });
+      if (existByPlacas) {
+        throw new BussinessException('Ya existe un vehículo con esas placas');
       }
 
       vehicle.set({

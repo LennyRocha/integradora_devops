@@ -8,7 +8,6 @@ import {
 } from 'class-validator';
 import { IsUniquePrimitiveArray } from 'src/config/decorators/isUniqueArray.decorator';
 import { MaxArraySize } from 'src/config/decorators/maxArraySize.decorator';
-import { MinArraySize } from 'src/config/decorators/minArraySize.decorator';
 
 export class CreateOrdenDto {
   @ApiProperty({ example: 'Cambio de aceite y filtro' })
@@ -27,9 +26,6 @@ export class CreateOrdenDto {
   })
   @IsUniquePrimitiveArray({
     message: 'Las notas no pueden repetirse',
-  })
-  @MinArraySize(1, {
-    message: 'Debe haber al menos una nota',
   })
   @MaxArraySize(10, {
     message: 'No puede haber más de 10 notas',

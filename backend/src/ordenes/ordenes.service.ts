@@ -71,22 +71,12 @@ export class OrdenesService {
             ? {
                 numOrden: { $regex: query, $options: 'i' },
                 estado: {
-                  $in: [
-                    OrdenEstado.DIAGNOSTICO,
-                    OrdenEstado.PENDIENTE,
-                    OrdenEstado.REFACCIONES,
-                    OrdenEstado.LISTO,
-                  ],
+                  $nin: [OrdenEstado.CANCELADO, OrdenEstado.ENTREGADO],
                 },
               }
             : {
                 estado: {
-                  $in: [
-                    OrdenEstado.DIAGNOSTICO,
-                    OrdenEstado.PENDIENTE,
-                    OrdenEstado.REFACCIONES,
-                    OrdenEstado.LISTO,
-                  ],
+                  $nin: [OrdenEstado.CANCELADO, OrdenEstado.ENTREGADO],
                 },
               },
         )
@@ -97,6 +87,7 @@ export class OrdenesService {
         .populate('diagnostico')
         .populate('mecanicosAsignados')
         .exec();
+      console.log('data', data);
       return ApiResponse.success(data, 'órdenes obtenidas correctamente');
     } catch (error) {
       this.logger.error(
@@ -392,7 +383,11 @@ export class OrdenesService {
       const event = await this.countActive();
       this.dashboardService.updateDashboardKpi(event);
 
-      //TODO generar notificaciones para todos
+      this.sseService.emmit(
+        'ordenes',
+        { ordenId: savedOrden._id.toString(), by: user.email },
+        'orden.nueva',
+      );
 
       this.logger.info('Órden creada correctamente');
       return ApiResponse.success(
