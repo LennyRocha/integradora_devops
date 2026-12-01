@@ -45,7 +45,6 @@ export default function OrdenesPage({
         className="flex flex-col gap-4 p-4 h-full"
         aria-label="Panel de órdenes de servicio"
       >
-        {JSON.stringify(data?.data, null, 2)}
         <SectionHeader
           title="Órdenes de servicio"
           subtitle="Administra las órdenes de servicio del taller"

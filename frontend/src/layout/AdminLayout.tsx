@@ -10,6 +10,9 @@ import useSSE from "../hooks/useSSE";
 import ToastAccion from "../ui/ToastAccion";
 import toast from "react-hot-toast";
 import { useQueryClient } from "@tanstack/react-query";
+import type { OrdenEvent } from "../features/ordenes/types/OrdenEvent";
+import { useAuth } from "../context/AuthProvider";
+import { getEventToastContent } from "../features/ordenes/utils/getEventToastContent";
 
 export default function AdminLayout() {
   const isLg = useWatchResize({
@@ -26,6 +29,7 @@ export default function AdminLayout() {
 
   const audio = new Audio("/sounds/audio.wav");
   const client = useQueryClient();
+  const { user } = useAuth();
   useSSE({
     url: "/sse/ordenes",
     onopen() {
@@ -33,24 +37,27 @@ export default function AdminLayout() {
     },
     onmessage(msg) {
       if (msg.data) {
-        const data = JSON.parse(msg.data);
-        toast.custom((t) => (
-          <ToastAccion
-            t={t}
-            title="Nueva órden de servicio"
-            body="Se registró una nueva órden de servicio"
-            icono="sticky-note"
-            closeText="Ver"
-            onPress={() =>
-              navigation.navigate("/admin/ordenes")
-            }
-          />
-        ));
-        audio.play().catch(console.error);
-        client
-          .invalidateQueries({ queryKey: ["ordenes"] })
-          .catch(console.error);
-        console.log("SSE message received:", data);
+        const data: OrdenEvent = JSON.parse(msg.data);
+        if (data.data.by !== user?.correo) {
+          const { title, description } =
+            getEventToastContent(data.event);
+          toast.custom((t) => (
+            <ToastAccion
+              t={t}
+              title={title}
+              body={description}
+              icono="sticky-note"
+              closeText="Ver"
+              onPress={() =>
+                navigation.navigate("/admin/ordenes")
+              }
+            />
+          ));
+          audio.play().catch(console.error);
+          client
+            .invalidateQueries({ queryKey: ["ordenes"] })
+            .catch(console.error);
+        }
       }
     },
     onerror(err) {
