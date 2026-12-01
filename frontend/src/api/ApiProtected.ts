@@ -3,8 +3,7 @@ import axios, {
   type InternalAxiosRequestConfig,
 } from "axios";
 import { mapAxiosError } from "../utils/MapAxiosError";
-import type { ApiResponse } from "../types/ApiResponse";
-import type { TokenResponse } from "../types/AuthPayloads";
+import { refreshAccessToken } from "../features/auth/config/refreshAccessToken";
 
 const url = import.meta.env.VITE_API_URL;
 
@@ -12,6 +11,12 @@ const apiProtected = axios.create({
   baseURL: url,
   timeout: 60000,
 });
+
+declare module "axios" {
+  interface InternalAxiosRequestConfig {
+    _retry?: boolean;
+  }
+}
 
 apiProtected.interceptors.request.use(
   (config) => {
@@ -32,51 +37,21 @@ apiProtected.interceptors.response.use(
     const originalRequest =
       error.config as InternalAxiosRequestConfig;
     if (error.response?.status === 401) {
-      return new Promise((resolve, reject) => {
-        const refreshToken =
-          localStorage.getItem("refresh_token");
-        if (refreshToken) {
-          axios
-            .post(`${url}/auth/refresh`, {
-              refreshToken,
-            })
-            .then((response) => {
-              const data =
-                response.data as ApiResponse<TokenResponse>;
-              const newAccessToken =
-                data.data?.accessToken;
-              const newRefreshToken =
-                data.data?.refreshToken;
-              localStorage.setItem(
-                "access_token",
-                newAccessToken!,
-              );
-              localStorage.setItem(
-                "refresh_token",
-                newRefreshToken!,
-              );
-              // Reintentar la solicitud original con el nuevo token
-              originalRequest.headers["Authorization"] =
-                `Bearer ${newAccessToken}`;
-              resolve(axios(originalRequest));
-            })
-            .catch((refreshError) => {
-              localStorage.removeItem("access_token");
-              localStorage.removeItem("refresh_token");
-              localStorage.removeItem("user");
-              window.history.replaceState(null, "", "/");
-              window.location.href = "/";
-              reject(mapAxiosError(refreshError));
-            });
-        } else {
-          localStorage.removeItem("access_token");
-          localStorage.removeItem("refresh_token");
-          localStorage.removeItem("user");
-          window.history.replaceState(null, "", "/");
-          window.location.href = "/";
-          reject(mapAxiosError(error));
-        }
-      });
+      if (originalRequest._retry) {
+        return Promise.reject(mapAxiosError(error));
+      }
+
+      originalRequest._retry = true;
+
+      refreshAccessToken()
+        .then((newAccessToken) => {
+          originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+
+          return apiProtected(originalRequest);
+        })
+        .catch((refreshError) => {
+          throw mapAxiosError(refreshError);
+        });
     }
     return Promise.reject(mapAxiosError(error));
   },

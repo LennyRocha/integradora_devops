@@ -1,7 +1,6 @@
 import {
   EventStreamContentType,
   fetchEventSource,
-  type EventSourceMessage,
 } from "@microsoft/fetch-event-source";
 
 import {
@@ -32,7 +31,22 @@ export const ApiSSE = ({
 
     headers: {
       Accept: EventStreamContentType,
-      Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+    },
+
+    // Obtener el token actualizado en cada petición,
+    // incluyendo los intentos de reconexión.
+    fetch: (input, init) => {
+      const headers = new Headers(init?.headers);
+
+      headers.set(
+        "Authorization",
+        `Bearer ${localStorage.getItem("access_token")}`,
+      );
+
+      return fetch(input, {
+        ...init,
+        headers,
+      });
     },
 
     signal,
@@ -52,15 +66,15 @@ export const ApiSSE = ({
       if (response.status === 401) {
         try {
           await refreshAccessToken();
-          throw new ErrorReintento();
         } catch {
           throw new ErrorAutenticacion(
             401,
             "La sesión ha expirado. Inicie sesión nuevamente.",
           );
         }
-      }
 
+        throw new ErrorReintento();
+      }
       if (response.status === 403) {
         throw new ErrorAutenticacion(
           403,
@@ -90,11 +104,13 @@ export const ApiSSE = ({
     onerror: (err) => {
       onerror(err);
 
-      if (err instanceof ErrorFallido) {
+      if (
+        err instanceof ErrorFallido ||
+        err instanceof ErrorAutenticacion
+      ) {
         throw err;
       }
 
-      // Reintento después de 5 segundos.
       return 5000;
     },
 
