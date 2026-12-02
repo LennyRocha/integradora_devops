@@ -31,7 +31,10 @@ export class DiagnosticosService {
       this.logger.info({ id }, 'Obteniendo diagnostico por ID');
       const diagnostico = await this.diagnosticoModel
         .findById(id)
-        .populate('responsable')
+        .populate(
+          'responsable',
+          'correo nombre apellidoP apellidoM nombreCompleto',
+        )
         .exec();
       if (!diagnostico) {
         this.logger.warn({ id }, 'Diagnostico no encontrado');
@@ -74,6 +77,7 @@ export class DiagnosticosService {
       const newDiagnostico = new this.diagnosticoModel({
         ...payload,
         orden: ordenId,
+        observaciones: payload.observaciones ?? [],
         responsable: new Types.ObjectId(user.sub),
       });
 
@@ -109,8 +113,6 @@ export class DiagnosticosService {
         },
         'orden.diagnostico',
       );
-
-      //TODO generar notificaciones para todos los mecánicos asignados a la órden
 
       return ApiResponse.success(
         savedDiagnostico,

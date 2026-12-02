@@ -80,12 +80,28 @@ export class OrdenesService {
                 },
               },
         )
-        .populate('cliente')
-        .populate('vehiculo')
-        .populate('vehiculo.vehiculo')
-        .populate('vehiculo.vehiculo.tipo')
-        .populate('diagnostico')
-        .populate('mecanicosAsignados')
+        .populate({
+          path: 'cliente',
+          populate: {
+            path: 'vehiculos.vehiculo',
+            populate: {
+              path: 'tipo',
+            },
+          },
+        })
+        .populate({
+          path: 'diagnostico',
+          populate: {
+            path: 'responsable',
+            populate: {
+              path: 'nombreCompleto nombre apellidoP apellidoM correo _id perfil_foto',
+            },
+          },
+        })
+        .populate(
+          'mecanicosAsignados',
+          'correo nombre apellidoP apellidoM nombreCompleto',
+        )
         .exec();
       console.log('data', data);
       return ApiResponse.success(data, 'órdenes obtenidas correctamente');
@@ -136,12 +152,28 @@ export class OrdenesService {
                 mecanicosAsignados: { $in: [mecanicoId] },
               },
         )
-        .populate('cliente')
-        .populate('vehiculo')
-        .populate('vehiculo.vehiculo')
-        .populate('vehiculo.vehiculo.tipo')
-        .populate('diagnostico')
-        .populate('mecanicosAsignados')
+        .populate({
+          path: 'cliente',
+          populate: {
+            path: 'vehiculos.vehiculo',
+            populate: {
+              path: 'tipo',
+            },
+          },
+        })
+        .populate({
+          path: 'diagnostico',
+          populate: {
+            path: 'responsable',
+            populate: {
+              path: 'nombreCompleto nombre apellidoP apellidoM correo _id perfil_foto',
+            },
+          },
+        })
+        .populate(
+          'mecanicosAsignados',
+          'correo nombre apellidoP apellidoM nombreCompleto',
+        )
         .exec();
       return ApiResponse.success(data, 'órdenes obtenidas correctamente');
     } catch (error) {
@@ -162,12 +194,29 @@ export class OrdenesService {
       this.logger.info({ id }, 'Obteniendo orden por ID');
       const orden = await this.ordenModel
         .findById(id)
-        .populate('cliente')
-        .populate('vehiculo')
-        .populate('vehiculo.vehiculo')
+        .populate({
+          path: 'cliente',
+          populate: {
+            path: 'vehiculos.vehiculo',
+            populate: {
+              path: 'tipo',
+            },
+          },
+        })
         .populate('vehiculo.vehiculo.tipo')
-        .populate('diagnostico')
-        .populate('mecanicosAsignados')
+        .populate({
+          path: 'diagnostico',
+          populate: {
+            path: 'responsable',
+            populate: {
+              path: 'nombreCompleto nombre apellidoP apellidoM correo _id perfil_foto',
+            },
+          },
+        })
+        .populate(
+          'mecanicosAsignados',
+          'correo nombre apellidoP apellidoM nombreCompleto',
+        )
         .exec();
       if (!orden) {
         this.logger.warn({ id }, 'Orden no encontrada');
@@ -211,12 +260,28 @@ export class OrdenesService {
                   },
                 },
           )
-          .populate('cliente')
-          .populate('vehiculo')
-          .populate('vehiculo.vehiculo')
-          .populate('vehiculo.vehiculo.tipo')
-          .populate('diagnostico')
-          .populate('mecanicosAsignados')
+          .populate({
+            path: 'cliente',
+            populate: {
+              path: 'vehiculos.vehiculo',
+              populate: {
+                path: 'tipo',
+              },
+            },
+          })
+          .populate({
+            path: 'diagnostico',
+            populate: {
+              path: 'responsable',
+              populate: {
+                path: 'nombreCompleto nombre apellidoP apellidoM correo _id perfil_foto',
+              },
+            },
+          })
+          .populate(
+            'mecanicosAsignados',
+            'correo nombre apellidoP apellidoM nombreCompleto',
+          )
           .sort({ createdAt: -1, _id: -1 })
           .skip(skip)
           .limit(limit)
@@ -556,6 +621,11 @@ export class OrdenesService {
           { kpi: 'ordenes', success: true, count: 1 },
           'dashboard.estadisticas',
         );
+        this.sseService.emmit(
+          'ordenes',
+          { ordenId: id, by: user.email },
+          'orden.finalizada',
+        );
         const event = await this.ingresosBrutosDelMes();
         this.dashboardService.updateDashboardKpi(event);
       } else {
@@ -565,7 +635,6 @@ export class OrdenesService {
           'orden.estado',
         );
       }
-      //TODO generar notificaciones para todos
       return ApiResponse.success(
         { newEstado: payload.estado },
         'Estado de órden actualizado correctamente',
@@ -803,8 +872,6 @@ export class OrdenesService {
         { orden: id, mecanicos: emails, by: user.email },
         'orden.mecanicos',
       );
-
-      //TODO generar notificaciones para los mecanicos asignados a la orden
 
       return ApiResponse.success(
         { updatedMecanicos: payload.mecanicos },
