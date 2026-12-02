@@ -122,10 +122,10 @@ export class BitacoraService {
       const data = await this.bitacoraModel
         .find()
         .sort({ createdAt: -1, _id: -1 })
-        .limit(10)
+        .limit(5)
         .populate({
           path: 'usuario',
-          select: 'nombre apellidoP apellidoM perfilFoto',
+          select: 'nombre apellidoP apellidoM perfilFoto nombreCompleto correo',
         })
         .lean();
 

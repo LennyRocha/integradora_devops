@@ -44,6 +44,7 @@ export class DashboardService {
         this.ordenModel.countDocuments({
           estado: {
             $in: [
+              OrdenEstado.RECIBIDO,
               OrdenEstado.DIAGNOSTICO,
               OrdenEstado.PENDIENTE,
               OrdenEstado.REFACCIONES,
