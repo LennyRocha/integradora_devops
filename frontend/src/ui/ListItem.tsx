@@ -22,21 +22,21 @@ const ListItem = ({
     <>
       {" "}
       <div className="flex items-center justify-between gap-1">
-        <span className="text-xl text-left">{title}</span>
+        <span className="text-xl text-left font-bold">{title}</span>
         {textComplement && (
-          <span className="text-xs text-surface-400 text-left">
+          <span className="text-xs text-left font-extralight">
             {textComplement}
           </span>
         )}
       </div>
       <div className="flex items-center justify-between gap-1">
         <div className="flex flex-col items-center justify-start gap-1">
-          <span className="text-md text-surface-400 text-left">
+          <span className="text-md text-surface-400 text-left font-medium">
             {subtitle}
           </span>
           {description && (
             <div className="w-full flex items-center justify-between">
-              <span className="text-sm text-surface-500 mt-0 text-left">
+              <span className="text-sm text-surface-400 mt-0 text-left font-extralight">
                 {description}
               </span>
             </div>
