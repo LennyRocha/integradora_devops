@@ -5,4 +5,6 @@ const FotoTipo = {
   ENTREGA: "entrega",
 } as const;
 
+type FotoTipo = (typeof FotoTipo)[keyof typeof FotoTipo];
+
 export default FotoTipo;
