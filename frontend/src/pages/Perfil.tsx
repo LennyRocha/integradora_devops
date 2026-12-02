@@ -214,7 +214,7 @@ export default function Perfil() {
           }}
         />
         <AnimatedSection className="flex flex-row gap-4 w-full max-md:flex-col mt-4">
-          <article className="flex flex-col gap-2 items-center justify-start max-md:w-full">
+          <article className="flex flex-col gap-2 items-center justify-center max-md:w-full">
             <Controller
               name="perfilFoto"
               control={control}
