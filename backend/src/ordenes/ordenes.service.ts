@@ -103,7 +103,6 @@ export class OrdenesService {
           'correo nombre apellidoP apellidoM nombreCompleto',
         )
         .exec();
-      console.log('data', data);
       return ApiResponse.success(data, 'órdenes obtenidas correctamente');
     } catch (error) {
       this.logger.error(
