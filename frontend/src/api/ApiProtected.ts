@@ -2,6 +2,7 @@ import axios, {
   AxiosError,
   type InternalAxiosRequestConfig,
 } from "axios";
+
 import { mapAxiosError } from "../utils/MapAxiosError";
 import { refreshAccessToken } from "../features/auth/config/refreshAccessToken";
 
@@ -23,7 +24,10 @@ apiProtected.interceptors.request.use(
     const token = localStorage.getItem("access_token");
 
     if (token) {
-      config.headers["Authorization"] = `Bearer ${token}`;
+      config.headers.set(
+        "Authorization",
+        `Bearer ${token}`,
+      );
     }
 
     return config;
@@ -33,27 +37,33 @@ apiProtected.interceptors.request.use(
 
 apiProtected.interceptors.response.use(
   (response) => response,
-  (error: AxiosError) => {
-    const originalRequest =
-      error.config as InternalAxiosRequestConfig;
-    if (error.response?.status === 401) {
-      if (originalRequest._retry) {
-        return Promise.reject(mapAxiosError(error));
-      }
+  async (error: AxiosError) => {
+    const originalRequest = error.config as
+      | InternalAxiosRequestConfig
+      | undefined;
 
-      originalRequest._retry = true;
-
-      refreshAccessToken()
-        .then((newAccessToken) => {
-          originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
-
-          return apiProtected(originalRequest);
-        })
-        .catch((refreshError) => {
-          throw mapAxiosError(refreshError);
-        });
+    if (
+      error.response?.status !== 401 ||
+      !originalRequest ||
+      originalRequest._retry
+    ) {
+      return Promise.reject(mapAxiosError(error));
     }
-    return Promise.reject(mapAxiosError(error));
+
+    originalRequest._retry = true;
+
+    try {
+      const newAccessToken = await refreshAccessToken();
+
+      originalRequest.headers.set(
+        "Authorization",
+        `Bearer ${newAccessToken}`,
+      );
+
+      return apiProtected(originalRequest);
+    } catch (refreshError) {
+      return Promise.reject(mapAxiosError(refreshError));
+    }
   },
 );
 

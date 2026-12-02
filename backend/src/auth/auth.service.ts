@@ -68,6 +68,7 @@ export class AuthService {
 
   async refresh(refreshToken: string) {
     this.logger.info('Intento de refresh de token');
+
     if (!refreshToken) {
       throw new UnauthorizedException('Refresh inválido');
     }
@@ -80,92 +81,72 @@ export class AuthService {
       });
 
       if (!stored) {
-        throw new UnauthorizedException('Refresh inválido');
+        throw new UnauthorizedException('Refresh token no encontrado');
       }
 
       const now = new Date();
 
       if (stored.revokedAt != null) {
-        // El token ya fue utilizado o revocado.
-        // Revocar los demás tokens de esta sesión.
-        await this.refreshTokenModel.updateMany(
-          {
-            sessionId: stored.sessionId,
-            revokedAt: null,
-          },
-          {
-            $set: { revokedAt: now },
-          },
-        );
-
-        throw new UnauthorizedException('Refresh inválido');
+        throw new UnauthorizedException('Refresh token revocado');
       }
 
-      if (stored.expiresAt <= now) {
-        throw new UnauthorizedException('Refresh expirado');
-      }
-
-      // Consumir el refresh token de forma atómica.
-      const consumed = await this.refreshTokenModel.updateOne(
-        {
-          _id: stored._id,
-          revokedAt: null,
-          expiresAt: { $gt: now },
-        },
-        {
-          $set: { revokedAt: now },
-        },
-      );
-
-      if (consumed.modifiedCount !== 1) {
-        // Otra petición pudo consumirlo simultáneamente.
-        await this.refreshTokenModel.updateMany(
-          {
-            sessionId: stored.sessionId,
-            revokedAt: null,
-          },
-          {
-            $set: { revokedAt: now },
-          },
+      // Validar expiración por inactividad y duración máxima.
+      if (stored.expiresAt <= now || stored.sessionExpiresAt <= now) {
+        await this.refreshTokenModel.updateOne(
+          { _id: stored._id, revokedAt: null },
+          { $set: { revokedAt: now } },
         );
 
-        throw new UnauthorizedException('Refresh inválido');
+        throw new UnauthorizedException('La sesión ha expirado');
       }
 
       const usuario = await this.userModel.findById(stored.usuario);
 
       if (!usuario?.status) {
-        await this.refreshTokenModel.updateMany(
-          {
-            sessionId: stored.sessionId,
-            revokedAt: null,
-          },
-          {
-            $set: { revokedAt: now },
-          },
+        await this.refreshTokenModel.updateOne(
+          { _id: stored._id, revokedAt: null },
+          { $set: { revokedAt: now } },
         );
 
         throw new UnauthorizedException('Usuario no disponible');
       }
 
-      // Crear el refresh token sucesor.
-      const nextRefreshToken = newOpaqueToken();
+      // Extender los 7 días de inactividad sin superar los 30 días.
+      const updated = await this.refreshTokenModel.updateOne(
+        {
+          _id: stored._id,
+          revokedAt: null,
+          expiresAt: { $gt: now },
+          sessionExpiresAt: { $gt: now },
+        },
+        {
+          $set: {
+            expiresAt: new Date(now.getTime() + this.refreshTtlSec * 1000),
+          },
+        },
+      );
 
-      await this.refreshTokenModel.create({
-        usuario: stored.usuario,
-        sessionId: stored.sessionId,
-        tokenHash: hashOpaqueToken(nextRefreshToken),
-        expiresAt: new Date(Date.now() + this.refreshTtlSec * 1000),
-      });
+      if (updated.modifiedCount !== 1) {
+        throw new UnauthorizedException('La sesión ha expirado');
+      }
 
-      this.logger.info('Refresh de token exitoso', { userId: usuario._id });
-      return this.issueSession(usuario, stored.sessionId, nextRefreshToken);
+      this.logger.info(
+        {
+          sessionId: stored.sessionId,
+          refreshId: stored._id.toString(),
+        },
+        'REFRESH_TOKEN_VALIDATED',
+      );
+
+      // Se conserva el refresh token original.
+      return this.issueSession(usuario, stored.sessionId, refreshToken);
     } catch (error) {
       if (error instanceof UnauthorizedException) {
         this.logger.warn('Intento de refresh de token rechazado');
       } else {
         this.logger.error({ err: error }, 'Error en el refresh de token');
       }
+
       handleError(error);
     }
   }
@@ -254,6 +235,7 @@ export class AuthService {
         sessionId: currentSessionId,
         tokenHash: hashOpaqueToken(refreshToken),
         expiresAt: new Date(Date.now() + this.refreshTtlSec * 1000),
+        sessionExpiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
       });
     }
 

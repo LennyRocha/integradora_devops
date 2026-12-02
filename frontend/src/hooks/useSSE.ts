@@ -13,36 +13,37 @@ export default function useSSE({
     null,
   );
 
-  const abort = () => {
-    controllerRef.current?.abort();
-    controllerRef.current = null;
-  };
-
   useEffect(() => {
     const controller = new AbortController();
 
     controllerRef.current = controller;
 
-    const api = ApiSSE({
+    ApiSSE({
       url,
       onopen,
       onmessage,
       onerror,
       onclose,
       signal: controller.signal,
-    });
-
-    api.catch((err) => {
+    }).catch((err) => {
       if (!controller.signal.aborted) {
-        onerror(err);
+        console.error("Conexión SSE finalizada:", err);
       }
     });
 
     return () => {
       controller.abort();
-      controllerRef.current = null;
+
+      if (controllerRef.current === controller) {
+        controllerRef.current = null;
+      }
     };
   }, [url, onopen, onmessage, onerror, onclose]);
+
+  const abort = () => {
+    controllerRef.current?.abort();
+    controllerRef.current = null;
+  };
 
   return { abort };
 }

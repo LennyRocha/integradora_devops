@@ -37,6 +37,9 @@ export class RefreshToken {
     default: null,
   })
   revokedAt?: Date | null;
+
+  @Prop({ required: true })
+  sessionExpiresAt!: Date;
 }
 
 export const RefreshTokenSchema = SchemaFactory.createForClass(RefreshToken);
