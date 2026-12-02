@@ -362,26 +362,37 @@ export default function OrdenNewPage({
       <NewClienteModal
         open={addClienteModalOpen}
         close={() => setAddClienteModalOpen(false)}
-        onCreated={(cliente) => {
-          setValue("cliente", cliente._id, {
-            shouldDirty: true,
-          });
-          clientesQuery.refetch().catch(console.error);
+        onCreated={async (newCliente) => {
+          const { data } = await clientesQuery.refetch();
+
+          const updatedCliente = data?.find(
+            (c: ClienteType) => c._id === newCliente._id,
+          );
+
+          if (updatedCliente) {
+            setCliente(updatedCliente);
+            setValue("cliente", updatedCliente._id, {
+              shouldDirty: true,
+              shouldValidate: true,
+            });
+          }
         }}
       />
       <NewClienteVehicleModal
         clienteId={cliente?._id ?? null}
         open={addVehiculoModalOpen}
         close={() => setAddVehiculoModalOpen(false)}
-        onCreated={() =>
-          client
-            .cancelQueries({
-              queryKey: ["clientes:buscar"],
-            })
-            .then(() => {
-              clientesQuery.refetch().catch(console.error);
-            })
-        }
+        onCreated={async () => {
+          const { data } = await clientesQuery.refetch();
+
+          const updatedCliente = data?.find(
+            (c: ClienteType) => c._id === cliente?._id,
+          );
+
+          if (updatedCliente) {
+            setCliente(updatedCliente);
+          }
+        }}
       />
     </article>
   );
