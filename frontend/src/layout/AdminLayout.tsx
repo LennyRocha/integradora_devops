@@ -125,6 +125,8 @@ export default function AdminLayout() {
   React.useEffect(() => {
     if (sidebarOpen && !isLg) {
       setSidebarOpen(false);
+    } else if (!sidebarOpen && isLg) {
+      setSidebarOpen(true);
     }
     if (popoverOpen && isLg) {
       setPopoverOpen(false);
