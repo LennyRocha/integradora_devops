@@ -1,10 +1,112 @@
+import React from "react";
 import { Outlet } from "react-router-dom";
+import useSSE from "../hooks/useSSE";
+import ToastAccion from "../ui/ToastAccion";
+import toast from "react-hot-toast";
+import { useQueryClient } from "@tanstack/react-query";
+import type { OrdenEvent } from "../features/ordenes/types/OrdenEvent";
+import { useAuth } from "../context/AuthProvider";
+import { getEventToastContent } from "../features/ordenes/utils/getEventToastContent";
+import RecepcionFooter from "../components/RecepcionFooter";
+import RecepcionHeader from "../components/RecepcionHeader";
 
 export default function RecepcionistaLayout() {
+  const [dropdownVisible, setDropdownVisible] =
+    React.useState(false);
+
+  const audio = new Audio("/sounds/audio.wav");
+  const client = useQueryClient();
+  const { user } = useAuth();
+  useSSE({
+    url: "/sse/ordenes",
+    onopen() {
+      console.log("SSE connection opened");
+    },
+    onmessage(msg) {
+      if (msg.data) {
+        const data: OrdenEvent = JSON.parse(msg.data);
+        if (data.data.by !== user?.correo) {
+          const { title, description } =
+            getEventToastContent(data.event);
+          toast.custom((t) => (
+            <ToastAccion
+              t={t}
+              title={title}
+              body={description}
+              icono="sticky-note"
+              closeText="Ver"
+              onPress={() =>
+                navigation.navigate("/admin/ordenes")
+              }
+            />
+          ));
+          audio.play().catch(console.error);
+          client
+            .invalidateQueries({ queryKey: ["ordenes"] })
+            .catch(console.error);
+        }
+      }
+    },
+    onerror(err) {
+      console.error("SSE error:", err);
+    },
+    onclose() {
+      console.log("SSE connection closed");
+    },
+  });
+
+  React.useEffect(() => {
+    const handleClickDropdownOutside = (
+      event: MouseEvent,
+    ) => {
+      const dd = document.getElementById("user_dd");
+      const target = event.target as Node;
+
+      if (dd && !dd.contains(target)) {
+        setDropdownVisible(false);
+      }
+    };
+
+    document.addEventListener(
+      "mousedown",
+      handleClickDropdownOutside,
+    );
+
+    return () => {
+      document.removeEventListener(
+        "mousedown",
+        handleClickDropdownOutside,
+      );
+    };
+  }, []);
+  React.useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setDropdownVisible(false);
+      }
+    };
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
   return (
-    <main id="layout">
-      RecepcionistaLayout
-      <Outlet />
+    <main
+      className="w-full h-dvh flex flex-col gap-2 overflow-hidden relative"
+      aria-label="Navegación principal recepcionista"
+    >
+      <section className="flex-1 min-w-0 min-h-0 flex flex-col relative">
+        <RecepcionHeader
+          setDropdownVisible={setDropdownVisible}
+          dropdownVisible={dropdownVisible}
+        />
+        <div className="flex-1 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden max-w-7xl mx-auto w-full">
+          <Outlet />
+        </div>
+        <RecepcionFooter />
+      </section>
     </main>
   );
 }

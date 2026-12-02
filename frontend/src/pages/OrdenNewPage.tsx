@@ -31,6 +31,7 @@ import NewClienteModal from "../features/clientes/components/NewClientModal";
 import NewClienteVehicleModal from "../features/ordenes/components/NewClientVehicleModal";
 import MandatoryFieldsSpan from "../ui/MandatoryFieldsSpan";
 import useWatchResize from "../hooks/useWatchResize";
+import { useAuth } from "../context/AuthProvider";
 
 export default function OrdenNewPage({
   bread,
@@ -39,6 +40,12 @@ export default function OrdenNewPage({
     pixeles: 768,
     metrica: "max",
   });
+
+  const { user } = useAuth();
+  const path =
+    user?.rol === "recepcionista"
+      ? "/recepcion"
+      : "/admin/ordenes";
 
   const navigate = useNavigate();
   const client = useQueryClient();
@@ -82,7 +89,7 @@ export default function OrdenNewPage({
           toast.success(`!${response.data.message}!`);
           reset();
           void Promise.resolve(
-            navigate("/admin/ordenes", { replace: true }),
+            navigate(path, { replace: true }),
           );
         })
         .catch(console.error);
@@ -139,17 +146,17 @@ export default function OrdenNewPage({
           bread,
           {
             label: "Órdenes",
-            href: "/admin/ordenes",
+            href: path,
           },
           {
             label: "Nueva órden",
-            href: "/admin/ordenes/nueva",
+            href: `${path}/nueva`,
           },
         ]}
         mainButtonProps={{
           onClick() {
             void Promise.resolve(
-              navigate("/admin/ordenes", { replace: true }),
+              navigate(path, { replace: true }),
             );
           },
           text: "Volver",

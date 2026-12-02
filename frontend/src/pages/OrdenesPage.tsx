@@ -9,10 +9,18 @@ import useDebounce from "../hooks/useDebounce";
 import usePaginationSearch from "../hooks/usePaginationSearch";
 import LoadingWrapper from "../ui/LoadingWrapper";
 import AnimatedSection from "../ui/AnimatedSection";
+import StateView from "../ui/StateView";
+import type { FallaRed } from "../errors/FallaRed";
+import { useAuth } from "../context/AuthProvider";
 
 export default function OrdenesPage({
   bread,
 }: Readonly<PageProps>) {
+  const { user } = useAuth();
+  const path =
+    user?.rol === "recepcionista"
+      ? "/recepcion"
+      : "/admin";
   const navigate = useNavigate();
   //Paginación y búsqueda
   const { query, handleQueryChange } =
@@ -29,16 +37,26 @@ export default function OrdenesPage({
   } = useQuery({
     queryKey: ["ordenes", debouncedQuery],
     queryFn: () =>
-      apiProtected.get("/ordenes/buscar", {
-        params: {
-          query:
-            debouncedQuery.trim() === ""
-              ? undefined
-              : debouncedQuery.trim(),
-        },
-      }),
+      apiProtected
+        .get("/ordenes/buscar", {
+          params: {
+            query:
+              debouncedQuery.trim() === ""
+                ? undefined
+                : debouncedQuery.trim(),
+          },
+        })
+        .then((res) => res.data),
     placeholderData: (previousData) => previousData,
   });
+  //Renderizado de la pagina de órdenes
+  if (isError)
+    return (
+      <StateView
+        error={error as FallaRed}
+        retryFunction={refetch}
+      />
+    );
   return (
     <LoadingWrapper loading={isLoading && !data}>
       <article
@@ -57,13 +75,13 @@ export default function OrdenesPage({
             bread,
             {
               label: "Órdenes",
-              href: "/admin/ordenes",
+              href: `${path}/ordenes`,
             },
           ]}
           mainButtonProps={{
             onClick() {
               void Promise.resolve(
-                navigate("/admin/ordenes/nueva"),
+                navigate(`${path}/ordenes/nueva`),
               );
             },
             text: "Nueva órden",

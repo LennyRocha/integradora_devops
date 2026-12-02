@@ -128,7 +128,7 @@ export default function AppRouter() {
                 rol="administrador"
                 component={
                   <OrdenDetailsPage
-                    bread={roleBread.mecanico}
+                    bread={roleBread.administrador}
                   />
                 }
               />
