@@ -1,5 +1,5 @@
 import React from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
 import useSSE from "../hooks/useSSE";
 import ToastAccion from "../ui/ToastAccion";
 import toast from "react-hot-toast";
@@ -13,6 +13,8 @@ import RecepcionHeader from "../components/RecepcionHeader";
 export default function RecepcionistaLayout() {
   const [dropdownVisible, setDropdownVisible] =
     React.useState(false);
+
+  const navigate = useNavigate();
 
   const audio = new Audio("/sounds/audio.wav");
   const client = useQueryClient();
@@ -36,7 +38,7 @@ export default function RecepcionistaLayout() {
               icono="sticky-note"
               closeText="Ver"
               onPress={() =>
-                navigation.navigate("/admin/ordenes")
+                navigate("/recepcion", { replace: true })
               }
             />
           ));

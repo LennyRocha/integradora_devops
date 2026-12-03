@@ -5,7 +5,7 @@ import useWatchResize from "../hooks/useWatchResize";
 import AdminMobileSidebar from "../components/AdminMobileSidebar";
 import AdminSidebar from "../components/AdminSidebar";
 import AdminHeader from "../components/AdminHeader";
-import { Outlet } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
 import useSSE from "../hooks/useSSE";
 import ToastAccion from "../ui/ToastAccion";
 import toast from "react-hot-toast";
@@ -19,6 +19,8 @@ export default function AdminLayout() {
     pixeles: 1024,
     metrica: "min",
   });
+
+  const navigate = useNavigate();
 
   const [popoverOpen, setPopoverOpen] =
     React.useState(false);
@@ -49,7 +51,9 @@ export default function AdminLayout() {
               icono="sticky-note"
               closeText="Ver"
               onPress={() =>
-                navigation.navigate("/admin/ordenes")
+                navigate("/admin/ordenes", {
+                  replace: true,
+                })
               }
             />
           ));
