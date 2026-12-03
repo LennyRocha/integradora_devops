@@ -1,4 +1,4 @@
-import { Controller, Sse, MessageEvent, Get, Header } from '@nestjs/common';
+import { Controller, Sse, MessageEvent, Header } from '@nestjs/common';
 import { SseService } from './sse.service';
 import { Observable } from 'rxjs';
 import { Public } from 'src/config/decorators/public.decorator';
