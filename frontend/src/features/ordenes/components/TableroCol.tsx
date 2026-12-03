@@ -1,11 +1,9 @@
+import { useDroppable } from "@dnd-kit/react";
 import React from "react";
+import type { TableroSection } from "../types/TableroSection";
 
 type Props = {
-  variant:
-    | "recibidas"
-    | "pendientes"
-    | "revision"
-    | "listas";
+  variant: TableroSection;
   count: number;
   children?: React.ReactNode;
 };
@@ -15,6 +13,9 @@ const TableroCol = ({
   count,
   children,
 }: Readonly<Props>) => {
+  const { ref, isDropTarget } = useDroppable({
+    id: variant,
+  });
   const variantConfig = {
     recibidas: {
       title: "Recibidas",
@@ -22,7 +23,7 @@ const TableroCol = ({
       ariaLabelledBy: "tkb-recieved-title",
     },
     pendientes: {
-      title: "Pendientes",
+      title: "Asignadas",
       color: "bg-yellow-500",
       ariaLabelledBy: "tkb-pending-title",
     },
@@ -39,7 +40,7 @@ const TableroCol = ({
   };
   return (
     <div
-      className="tkb-column flex w-[85%] shrink-0 snap-start flex-col rounded bg-background-900 p-3 border border-surface-700 xs:w-[80%] sm:w-[60%] md:w-auto"
+      className="tkb-column flex w-[85%] shrink-0 snap-start flex-col rounded bg-background-900 p-3 border border-surface-700 xs:w-[80%] sm:w-[60%] lg:w-auto"
       data-tkb-column={variantConfig[variant].title}
       aria-labelledby={
         variantConfig[variant].ariaLabelledBy
@@ -62,7 +63,8 @@ const TableroCol = ({
         </span>
       </div>
       <ul
-        className="tkb-list flex min-h-32 flex-1 flex-col gap-3 rounded-xl p-1 transition-colors motion-reduce:transition-none"
+        ref={ref}
+        className={` ${isDropTarget ? "tkb-list active" : "tkb-list"} flex min-h-32 flex-1 flex-col gap-3 rounded-xl p-1 transition-colors motion-reduce:transition-none`}
         data-tkb-list
       >
         {children}
