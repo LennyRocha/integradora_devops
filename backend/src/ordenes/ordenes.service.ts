@@ -284,7 +284,6 @@ export class OrdenesService {
           .sort({ createdAt: -1, _id: -1 })
           .skip(skip)
           .limit(limit)
-          .lean()
           .exec(),
 
         this.ordenModel.countDocuments(
@@ -621,7 +620,7 @@ export class OrdenesService {
           'dashboard.estadisticas',
         );
         this.sseService.emmit(
-          'ordenes',
+          'dashboard',
           { ordenId: id, by: user.email },
           'orden.finalizada',
         );

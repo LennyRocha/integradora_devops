@@ -71,10 +71,6 @@ export default function NewClienteVehicleModal({
       setErrorBack(null);
     },
     onSuccess: (response) => {
-      console.log(
-        "Vehículo agregado correctamente:",
-        response.data,
-      );
       client
         .invalidateQueries({ queryKey: ["clientes"] })
         .then(() => {
