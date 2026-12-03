@@ -80,7 +80,7 @@ export default function OrdenesPage({
   });
 
   const [ordenes, setOrdenes] = React.useState<OrdenCard[]>(
-    data?.data || [],
+    [],
   );
 
   React.useEffect(() => {
@@ -100,26 +100,14 @@ export default function OrdenesPage({
 
   const switchColumn = React.useCallback(
     (tag: TableroSection, id: string) => {
-      if (ordenes.length > 0) {
-        const found = ordenes.some(
-          (o: OrdenCard) => o.orden._id === id,
-        );
-        if (found) {
-          setOrdenes((prev) =>
-            prev.map((o: OrdenCard) => {
-              if (o.orden._id === id) {
-                return {
-                  ...o,
-                  tag,
-                };
-              }
-              return o;
-            }),
-          );
-        }
-      }
+      if (!id) return;
+
+      setOrdenes((prev) =>
+        prev.map((o) =>
+          o.orden?._id === id ? { ...o, tag } : o,
+        ),
+      );
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
 
