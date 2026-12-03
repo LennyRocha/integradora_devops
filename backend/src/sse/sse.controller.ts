@@ -43,38 +43,4 @@ export class SseController {
   sseSeguimiento(): Observable<MessageEvent> {
     return this.service.sse('seguimiento');
   }
-
-  private readonly listaDePrueba = [
-    { id: 1, nombre: 'Juan', mensaje: 'Hola desde el servidor' },
-    { id: 2, nombre: 'María', mensaje: '¡Bienvenido!' },
-    { id: 3, nombre: 'Pedro', mensaje: '¡Adiós!' },
-  ];
-
-  @Public()
-  @Header('Cache-Control', 'no-cache')
-  @Header('X-Accel-Buffering', 'no')
-  @Header('Access-Control-Allow-Origin', '*') // Permitir solicitudes desde cualquier origen
-  @Sse('test')
-  sseTest(): Observable<MessageEvent> {
-    return this.service.sse('ordenes');
-  }
-
-  @Public()
-  @Get()
-  emmitOrdenes() {
-    let counter = 0;
-    const interval = setInterval(() => {
-      this.service.emmit('ordenes', this.listaDePrueba, 'orden.nueva');
-      counter++;
-      if (counter >= 10) {
-        clearInterval(interval);
-        this.service.emmit(
-          'ordenes',
-          { message: 'Fin de la transmisión' },
-          'orden.finalizada',
-        );
-      }
-    }, 3000);
-    return { success: true, message: 'Evento emitido correctamente' };
-  }
 }
