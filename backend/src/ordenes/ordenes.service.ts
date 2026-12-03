@@ -633,10 +633,14 @@ export class OrdenesService {
           'orden.estado',
         );
       }
-      return ApiResponse.success(
-        { newEstado: payload.estado },
-        'Estado actualizado correctamente',
-      );
+      let message = 'Estado actualizado correctamente';
+      if (payload.estado === OrdenEstado.ENTREGADO) {
+        message = 'Órden entregada correctamente';
+      }
+      if (payload.estado === OrdenEstado.CANCELADO) {
+        message = 'Órden cancelada correctamente';
+      }
+      return ApiResponse.success({ newEstado: payload.estado }, message);
     } catch (error) {
       this.logger.error(
         { err: error },
@@ -1062,8 +1066,9 @@ export class OrdenesService {
         break;
       case OrdenEstado.CANCELADO:
         if (
-          existing.estado !== OrdenEstado.PENDIENTE &&
-          existing.estado !== OrdenEstado.DIAGNOSTICO
+          existing.estado === OrdenEstado.PENDIENTE ||
+          existing.estado === OrdenEstado.DIAGNOSTICO ||
+          existing.estado === OrdenEstado.REFACCIONES
         ) {
           throw new BussinessException(
             'No se puede cancelar una órden que ya está fue atendida o entregada',

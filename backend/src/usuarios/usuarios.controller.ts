@@ -57,7 +57,7 @@ export class UsuariosController {
   @ApiOperation({
     summary: 'Consultar mecánicos disponibles  para administración',
   })
-  @Get()
+  @Get('mecanicos')
   findAllMecanicos(@Query('query') query?: string) {
     return this.service.findAllMecanicos(query);
   }
