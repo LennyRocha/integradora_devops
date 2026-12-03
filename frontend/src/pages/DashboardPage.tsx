@@ -12,7 +12,6 @@ import LoadingWrapper from "../ui/LoadingWrapper";
 import AnimatedSection from "../ui/AnimatedSection";
 import { DynamicIcon } from "lucide-react/dynamic";
 import type { BitacoraType } from "../features/bitacora/types/Bitacora";
-import Avatar from "../ui/Avatar";
 import useSSE from "../hooks/useSSE";
 import React from "react";
 import type { DashboardEvent } from "../types/DashboardEvent";
