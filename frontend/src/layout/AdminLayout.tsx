@@ -30,7 +30,7 @@ export default function AdminLayout() {
   const audio = new Audio("/sounds/audio.wav");
   const client = useQueryClient();
   const { user } = useAuth();
-  useSSE({
+  const { abort } = useSSE({
     url: "/sse/ordenes",
     onopen() {
       console.log("SSE connection opened");
@@ -67,6 +67,12 @@ export default function AdminLayout() {
       console.log("SSE connection closed");
     },
   });
+
+  React.useEffect(() => {
+    return () => {
+      abort();
+    };
+  }, [abort]);
 
   React.useEffect(() => {
     const handleClickPopoverOutside = (
@@ -125,8 +131,6 @@ export default function AdminLayout() {
   React.useEffect(() => {
     if (sidebarOpen && !isLg) {
       setSidebarOpen(false);
-    } else if (!sidebarOpen && isLg) {
-      setSidebarOpen(true);
     }
     if (popoverOpen && isLg) {
       setPopoverOpen(false);

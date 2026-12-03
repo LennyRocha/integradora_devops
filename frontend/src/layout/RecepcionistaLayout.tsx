@@ -17,7 +17,7 @@ export default function RecepcionistaLayout() {
   const audio = new Audio("/sounds/audio.wav");
   const client = useQueryClient();
   const { user } = useAuth();
-  useSSE({
+  const { abort } = useSSE({
     url: "/sse/ordenes",
     onopen() {
       console.log("SSE connection opened");
@@ -54,6 +54,12 @@ export default function RecepcionistaLayout() {
       console.log("SSE connection closed");
     },
   });
+
+  React.useEffect(() => {
+    return () => {
+      abort();
+    };
+  }, [abort]);
 
   React.useEffect(() => {
     const handleClickDropdownOutside = (
