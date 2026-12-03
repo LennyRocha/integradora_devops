@@ -40,7 +40,7 @@ const TableroCol = ({
   };
   return (
     <div
-      className="tkb-column flex w-[85%] shrink-0 snap-start flex-col rounded bg-background-900 p-3 border border-surface-700 xs:w-[80%] sm:w-[60%] lg:w-auto"
+      className="tkb-column flex w-[75%] shrink-0 snap-start flex-col rounded bg-background-900 p-3 border border-surface-700 xs:w-[80%] sm:w-[60%] lg:w-auto"
       data-tkb-column={variantConfig[variant].title}
       aria-labelledby={
         variantConfig[variant].ariaLabelledBy

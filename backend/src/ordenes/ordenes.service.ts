@@ -635,7 +635,7 @@ export class OrdenesService {
       }
       return ApiResponse.success(
         { newEstado: payload.estado },
-        'Estado de órden actualizado correctamente',
+        'Estado actualizado correctamente',
       );
     } catch (error) {
       this.logger.error(
@@ -867,7 +867,12 @@ export class OrdenesService {
       //Emite el evento y el frontend reacciona solo si el mecanico fue asignado a la orden, de lo contrario no hace nada
       this.sseService.emmit(
         'ordenes',
-        { orden: id, mecanicos: emails, by: user.email },
+        {
+          orden: id,
+          mecanicos: emails,
+          by: user.email,
+          to: existing.mecanicosAsignados,
+        },
         'orden.mecanicos',
       );
 
@@ -1022,28 +1027,12 @@ export class OrdenesService {
    */
   private handleEstado(estado: OrdenEstado, existing: Orden) {
     switch (estado) {
-      case OrdenEstado.RECIBIDO:
-        throw new BussinessException(
-          'No se puede cambiar el estado a RECIBIDO manualmente',
-        );
       case OrdenEstado.PENDIENTE:
-        if (existing.estado !== OrdenEstado.RECIBIDO) {
-          throw new BussinessException(
-            'La órden debe estar en estado RECIBIDO para ser marcada como PENDIENTE',
-          );
-        }
-        break;
       case OrdenEstado.DIAGNOSTICO:
-        if (existing.estado !== OrdenEstado.PENDIENTE) {
-          throw new BussinessException(
-            'La órden debe estar pendiente para ser marcada como en diagnóstico',
-          );
-        }
-        break;
       case OrdenEstado.REFACCIONES:
-        if (existing.estado !== OrdenEstado.DIAGNOSTICO) {
+        if (existing.mecanicosAsignados.length === 0) {
           throw new BussinessException(
-            'La órden debe estar en diagnóstico para ser marcada como esperando refacciones',
+            'No se han asignado mecánicos a la órden',
           );
         }
         break;
@@ -1055,6 +1044,13 @@ export class OrdenesService {
           throw new BussinessException(
             'La órden debe estar en diagnóstico o esperando refacciones para ser marcada como lista',
           );
+        }
+        if (
+          existing.mecanicosAsignados.length === 0 ||
+          existing.diagnostico === null ||
+          existing.servicios.length === 0
+        ) {
+          throw new BussinessException('La órden no está lista todavia');
         }
         break;
       case OrdenEstado.ENTREGADO:

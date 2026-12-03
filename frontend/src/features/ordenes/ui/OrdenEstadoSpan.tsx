@@ -13,6 +13,10 @@ const OrdenEstadoSpan = ({ estado }: Props) => {
     entregado: "text-green-500 bg-green-900/20",
     cancelado: "text-red-500 bg-red-900/20",
   };
+  let text = estado.toPascalCase();
+  if (estado === "esperando_refacciones")
+    text = "Esperando refacciones";
+  if (estado === "en_diagnostico") text = "En diagnóstico";
   return (
     <span
       className={
@@ -20,9 +24,7 @@ const OrdenEstadoSpan = ({ estado }: Props) => {
         " font-semibold text-sm capitalize p-1.5 rounded-md"
       }
     >
-      {estado === "esperando_refacciones"
-        ? "Esperando refacciones"
-        : estado.toPascalCase()}
+      {text}
     </span>
   );
 };

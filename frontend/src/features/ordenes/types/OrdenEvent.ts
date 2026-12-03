@@ -8,5 +8,6 @@ export type OrdenEvent = {
     diagnosticoId?: string;
     by: string;
     newEstado?: string;
+    to?: string[];
   };
 };

@@ -12,26 +12,45 @@ import {
 import LoadingWrapper from "../ui/LoadingWrapper";
 import AnimatedSection from "../ui/AnimatedSection";
 import StateView from "../ui/StateView";
-import {
-  RespuestaInvalida,
-  type FallaRed,
-} from "../errors/FallaRed";
+import { type FallaRed } from "../errors/FallaRed";
 import { useAuth } from "../context/AuthProvider";
-import { DragDropProvider } from "@dnd-kit/react";
+import {
+  DragDropProvider,
+  DragOverlay,
+} from "@dnd-kit/react";
 import React from "react";
 import type { OrdenServicio } from "../features/ordenes/types/OrdenServicio";
 import type { OrdenCard } from "../types/OrdenCard";
-import OrdenItem from "../features/ordenes/components/OrdenItem";
+import {
+  OrdenItem,
+  OrderCardView,
+} from "../features/ordenes/components/OrdenItem";
 import type { EstadoMutationProps } from "../features/ordenes/types/EstadoMutationProps";
 import toast from "react-hot-toast";
 import type OrdenEstado from "../features/ordenes/types/OrdenEstado";
 import { seccionesTablero } from "../features/ordenes/utils/tableroVariantes";
 import type { TableroSection } from "../features/ordenes/types/TableroSection";
+import { useNetwork } from "../context/NetworkProvider";
 
 export default function OrdenesPage({
   bread,
 }: Readonly<PageProps>) {
+  const estadoToTag: Record<
+    OrdenEstado,
+    TableroSection | null
+  > = {
+    recibido: "recibidas",
+    pendiente: "pendientes",
+    en_diagnostico: "revision",
+    esperando_refacciones: "revision",
+    listo: "listas",
+    entregado: null,
+    cancelado: null,
+  };
+
   const { user } = useAuth();
+  const { isOnline } = useNetwork();
+
   const path =
     user?.rol === "recepcionista" ? "/recepcion" : "/admin";
   const navigate = useNavigate();
@@ -68,19 +87,7 @@ export default function OrdenesPage({
     if (data?.data) {
       setOrdenes(
         data.data.map((o: OrdenServicio) => {
-          let estado = "recibidas";
-          if (
-            o.estado === "en_diagnostico" ||
-            o.estado === "esperando_refacciones"
-          ) {
-            estado = "revision";
-          }
-          if (o.estado === "listo") {
-            estado = "listas";
-          }
-          if (o.estado === "pendiente") {
-            estado = "pendientes";
-          }
+          const estado = estadoToTag[o.estado] || null;
           return {
             tag: estado,
             orden: o,
@@ -88,6 +95,7 @@ export default function OrdenesPage({
         }),
       );
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
   const switchColumn = React.useCallback(
@@ -111,7 +119,8 @@ export default function OrdenesPage({
         }
       }
     },
-    [ordenes],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
   );
 
   if (isError)
@@ -124,7 +133,7 @@ export default function OrdenesPage({
   return (
     <LoadingWrapper loading={isLoading && !data}>
       <article
-        className="flex flex-col gap-4 p-4 h-full"
+        className="flex flex-col gap-4 p-4 min-h-full"
         aria-label="Panel de órdenes de servicio"
       >
         <SectionHeader
@@ -152,18 +161,33 @@ export default function OrdenesPage({
             icon: "plus",
           }}
         />
-        <AnimatedSection className="flex snap-x snap-mandatory gap-4 overflow-x-auto lg:grid lg:grid-cols-4 lg:overflow-visible h-full ">
+        <AnimatedSection className="flex snap-x snap-mandatory gap-4 overflow-x-auto lg:grid lg:grid-cols-4 grid-rows-1 lg:overflow-visible min-h-full ">
           <DragDropProvider
             onDragEnd={(event) => {
               if (event.canceled) return;
 
               const { target, source } = event.operation;
 
+              if (!target || !source) return;
+
               const actual = seccionesTablero.find(
-                (s) => s === target?.id,
+                (s) => s === target.id,
               );
 
-              if (source?.data.tag === actual) return;
+              if (!actual) return;
+
+              const orden = source.data as OrdenCard;
+              const id = orden?.orden?._id;
+
+              if (!id) {
+                console.warn(
+                  "No se pudo obtener el ID de la orden",
+                  source.data,
+                );
+                return;
+              }
+
+              if (source.data.tag === actual) return;
 
               let nextEstado: OrdenEstado = "recibido";
               switch (actual) {
@@ -178,39 +202,21 @@ export default function OrdenesPage({
                   break;
               }
 
-              const eventIndex = seccionesTablero.findIndex(
-                (s) => s === target?.id,
-              );
-
-              const currentIndex =
-                seccionesTablero.findIndex(
-                  (s) => s === source?.data.tag,
-                );
-
-              if (eventIndex < currentIndex) return;
-
               switchColumn(
                 target?.id as TableroSection,
-                source?.data?.orden._id as string,
+                id,
               );
               mutation
                 .mutateAsync({
-                  id: source?.data?.orden._id as string,
+                  id,
                   newEstado: nextEstado,
                 })
-                .catch((error) => {
-                  if (
-                    !(error instanceof RespuestaInvalida)
-                  ) {
-                    switchColumn(
-                      actual as TableroSection,
-                      source?.data?.orden._id as string,
-                    );
-                  }
+                .catch(() => {
+                  switchColumn(
+                    source?.data?.tag as TableroSection,
+                    id,
+                  );
                 });
-            }}
-            onBeforeDragStart={(event) => {
-              console.log(event);
             }}
           >
             <TableroCol
@@ -232,7 +238,9 @@ export default function OrdenesPage({
                     <OrdenItem
                       key={o.orden._id}
                       orden={o}
-                      canDrag
+                      canDrag={isOnline}
+                      nextEstado="pendientes"
+                      prevEstado={null}
                     />
                   ))}
             </TableroCol>
@@ -256,7 +264,9 @@ export default function OrdenesPage({
                     <OrdenItem
                       key={o.orden._id}
                       orden={o}
-                      canDrag
+                      canDrag={isOnline}
+                      nextEstado="revision"
+                      prevEstado="recibidas"
                     />
                   ))}
             </TableroCol>
@@ -279,7 +289,9 @@ export default function OrdenesPage({
                     <OrdenItem
                       key={o.orden._id}
                       orden={o}
-                      canDrag
+                      canDrag={isOnline}
+                      nextEstado="listas"
+                      prevEstado="pendientes"
                     />
                   ))}
             </TableroCol>
@@ -302,10 +314,26 @@ export default function OrdenesPage({
                     <OrdenItem
                       key={o.orden._id}
                       orden={o}
-                      canDrag
+                      canDrag={isOnline}
+                      nextEstado={null}
+                      prevEstado="revision"
                     />
                   ))}
             </TableroCol>
+            <DragOverlay>
+              {(source) => {
+                const item = source.data as OrdenCard;
+
+                return (
+                  <OrderCardView
+                    orden={item}
+                    canDrag={false}
+                    nextEstado={null}
+                    prevEstado={null}
+                  />
+                );
+              }}
+            </DragOverlay>
           </DragDropProvider>
         </AnimatedSection>
       </article>
