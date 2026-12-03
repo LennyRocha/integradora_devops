@@ -11,6 +11,13 @@ import {
   Dropdown,
   DropdownParent,
 } from "../../../ui/Dropdown";
+import useModal from "../../../hooks/useModal";
+import OrdenMecanicosModal from "./OrdenMecanicosModal";
+import OrdenCancelarModal from "./OrdenCancelarModal";
+import OrdenConfirmarModal from "./OrdenConfirmarModal";
+import OrdenNotasModal from "./OrdenNotasModal";
+import OrdenFotosModal from "./OrdenFotosModal";
+import DiagnosticoModal from "./DiagnosticoModal";
 
 type Props = {
   orden: OrdenCard;
@@ -45,8 +52,14 @@ export const OrdenItem = ({
 export const OrderCardView = ({
   orden,
   nextEstado,
-  prevEstado,
 }: Readonly<Props>) => {
+  const fotosModal = useModal();
+  const mecanicosModal = useModal();
+  const notasModal = useModal();
+  const cancelarModal = useModal();
+  const entregarModal = useModal();
+  const diagnosticoModal = useModal();
+
   const showAlert = React.useMemo(() => {
     if (orden.tag !== "listas")
       return orden.orden.mecanicosAsignados.length === 0;
@@ -141,40 +154,69 @@ export const OrderCardView = ({
           >
             <button
               className="text-left p-1 rounded hover:bg-background-800 transition duration-300 ease-out shrink-0"
-              onClick={() => {}}
+              onClick={() => {
+                setDropdownVisible(false);
+                fotosModal.openModal(orden.orden._id);
+              }}
             >
               Agregar fotos
             </button>
             <button
               className="text-left p-1 rounded hover:bg-background-800 transition duration-300 ease-out shrink-0"
-              onClick={() => {}}
+              onClick={() => {
+                setDropdownVisible(false);
+                notasModal.openModal(orden.orden._id);
+              }}
             >
               Agregar notas
             </button>
-            <button
-              className="text-left p-1 rounded hover:bg-background-800 transition duration-300 ease-out shrink-0"
-              onClick={() => {}}
-            >
-              Asignar mecánicos
-            </button>
-            {(orden.tag === "pendientes" ||
-              orden.tag === "recibidas") && (
+            {(orden.tag === "recibidas" ||
+              orden.tag === "pendientes") && (
               <button
                 className="text-left p-1 rounded hover:bg-background-800 transition duration-300 ease-out shrink-0"
-                onClick={() => {}}
+                onClick={() => {
+                  setDropdownVisible(false);
+                  mecanicosModal.openModal(orden.orden._id);
+                }}
               >
-                Cancelar órden
+                Agregar mecánicos
               </button>
             )}
             {nextEstado === "listas" &&
               user?.rol === "administrador" && (
                 <button
                   className="text-left p-1 rounded hover:bg-background-800 transition duration-300 ease-out shrink-0"
-                  onClick={() => {}}
+                  onClick={() => {
+                    setDropdownVisible(false);
+                    diagnosticoModal.openModal(orden.orden._id);
+                  }}
                 >
                   Levantar diagnóstico
                 </button>
               )}
+            {(orden.tag === "pendientes" ||
+              orden.tag === "recibidas") && (
+              <button
+                className="text-left p-1 rounded hover:bg-background-800 transition duration-300 ease-out shrink-0"
+                onClick={() => {
+                  setDropdownVisible(false);
+                  cancelarModal.openModal(orden.orden._id);
+                }}
+              >
+                Cancelar órden
+              </button>
+            )}
+            {orden.tag === "listas" && (
+              <button
+                className="text-left p-1 rounded hover:bg-background-800 transition duration-300 ease-out shrink-0"
+                onClick={() => {
+                  setDropdownVisible(false);
+                  entregarModal.openModal(orden.orden._id);
+                }}
+              >
+                Finalizar órden
+              </button>
+            )}
           </Dropdown>
         </DropdownParent>
       </div>
@@ -204,6 +246,41 @@ export const OrderCardView = ({
           Ver
         </Button>
       </div>
+      <DiagnosticoModal
+        open={diagnosticoModal.isOpen}
+        close={diagnosticoModal.closeModal}
+        id={orden.orden._id}
+      />
+      <OrdenCancelarModal
+        open={cancelarModal.isOpen}
+        close={cancelarModal.closeModal}
+        id={orden.orden._id}
+      />
+      <OrdenConfirmarModal
+        open={entregarModal.isOpen}
+        close={entregarModal.closeModal}
+        id={orden.orden._id}
+      />
+      <OrdenFotosModal
+        open={fotosModal.isOpen}
+        close={fotosModal.closeModal}
+        id={orden.orden._id}
+        list={orden.orden.fotosExpediente}
+      />
+      <OrdenNotasModal
+        open={notasModal.isOpen}
+        close={notasModal.closeModal}
+        id={orden.orden._id}
+        list={orden.orden.notas}
+      />
+      <OrdenMecanicosModal
+        open={mecanicosModal.isOpen}
+        close={mecanicosModal.closeModal}
+        id={orden.orden._id}
+        list={orden.orden.mecanicosAsignados.map(
+          (m) => m._id,
+        )}
+      />
     </div>
   );
 };

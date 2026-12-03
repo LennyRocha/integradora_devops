@@ -13,4 +13,4 @@ export const NotasZod = z.object({
     .max(10, "No se pueden agregar más de 10 notas"),
 });
 
-export type OrdenAddNotasForm = z.infer<typeof NotasZod>;
+export type OrdenNotasForm = z.infer<typeof NotasZod>;

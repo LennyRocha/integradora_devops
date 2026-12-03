@@ -6,4 +6,4 @@ export const MecanicosZod = z.object({
     .max(5, "No se pueden asignar más de 5 mecánicos"),
 });
 
-export type OrdenAddMecanicosForm = z.infer<typeof MecanicosZod>;
+export type OrdenMecanicosForm = z.infer<typeof MecanicosZod>;

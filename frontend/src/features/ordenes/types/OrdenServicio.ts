@@ -1,9 +1,9 @@
 import type { ClienteType } from "../../clientes/types/Cliente";
 import type { Refaccion } from "../../refacciones/types/Refaccion";
 import type { ServicioType } from "../../servicios/types/Servicio";
-import type { UsuarioType } from "../../users/types/Usuario";
+import type { Mecanico } from "../../users/types/Mecanico";
 import type { Diagnostico } from "./Diagnostico";
-import type FotoTipo from "./FotoTipo";
+import type { FotoExpediente } from "./FotoExpediente";
 import type OrdenEstado from "./OrdenEstado";
 
 export type OrdenServicio = {
@@ -16,10 +16,10 @@ export type OrdenServicio = {
   notas: string[];
   cliente: ClienteType;
   vehiculo: string;
-  mecanicosAsignados: Partial<UsuarioType>[];
+  mecanicosAsignados: Mecanico[];
   servicios: ServicioType[];
   refacciones: Refaccion[];
-  fotosExpediente: FotoTipo[];
+  fotosExpediente: FotoExpediente[];
   fechaEntrega?: Date;
   createdAt: string;
   updatedAt: string;
