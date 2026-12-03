@@ -35,7 +35,7 @@ export default function OrdenesPage({
   const path =
     user?.rol === "recepcionista" ? "/recepcion" : "/admin";
   const navigate = useNavigate();
-  //Query para obtener las órdenes
+
   const { data, isLoading, isError, error, refetch } =
     useQuery({
       queryKey: ["ordenes"],
@@ -59,9 +59,11 @@ export default function OrdenesPage({
       toast.error(`!${error.message}!`);
     },
   });
+
   const [ordenes, setOrdenes] = React.useState<OrdenCard[]>(
     data?.data || [],
   );
+
   React.useEffect(() => {
     if (data?.data) {
       setOrdenes(
@@ -87,6 +89,7 @@ export default function OrdenesPage({
       );
     }
   }, [data]);
+
   const switchColumn = React.useCallback(
     (tag: TableroSection, id: string) => {
       if (ordenes.length > 0) {
@@ -110,7 +113,7 @@ export default function OrdenesPage({
     },
     [ordenes],
   );
-  //Renderizado de la pagina de órdenes
+
   if (isError)
     return (
       <StateView
