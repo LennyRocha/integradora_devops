@@ -18,6 +18,7 @@ import Modal from "../../../ui/Modal";
 import type { OrdenNotasForm } from "../schemas/NotasZod";
 import useOrdenNotasForm from "../forms/OrdenNotasForm";
 import { DynamicIcon } from "lucide-react/dynamic";
+import MandatoryFieldsSpan from "../../../ui/MandatoryFieldsSpan";
 
 export default function OrdenNotasModal({
   open,
@@ -176,6 +177,9 @@ export default function OrdenNotasModal({
               ))}
             </ul>
           )}
+          <div className="flex w-full justify-start items-center">
+            <MandatoryFieldsSpan />
+          </div>
         </LoadingWrapper>
       </Modal.Body>
       <Modal.Footer>

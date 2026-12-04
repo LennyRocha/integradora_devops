@@ -18,6 +18,7 @@ import OrdenConfirmarModal from "./OrdenConfirmarModal";
 import OrdenNotasModal from "./OrdenNotasModal";
 import OrdenFotosModal from "./OrdenFotosModal";
 import DiagnosticoModal from "./DiagnosticoModal";
+import useWatchResize from "../../../hooks/useWatchResize";
 
 type Props = {
   orden: OrdenCard;
@@ -51,14 +52,19 @@ export const OrdenItem = ({
 
 export const OrderCardView = ({
   orden,
-  nextEstado,
 }: Readonly<Props>) => {
+  const isSm = useWatchResize({
+    pixeles: 640,
+    metrica: "max",
+  });
+
   const fotosModal = useModal();
   const mecanicosModal = useModal();
   const notasModal = useModal();
   const cancelarModal = useModal();
   const entregarModal = useModal();
   const diagnosticoModal = useModal();
+  const complementosModal = useModal();
 
   const showAlert = React.useMemo(() => {
     if (orden.tag !== "listas")
@@ -148,8 +154,8 @@ export const OrderCardView = ({
           <Dropdown
             anchorRef={ref}
             visible={dropdownVisible}
-            align="right"
-            width={200}
+            align={isSm ? "center" : "right"}
+            width={ isSm ? 200 : 250}
             layoutId={`card_dd_${orden.orden._id}`}
           >
             <button
@@ -182,18 +188,34 @@ export const OrderCardView = ({
                 Agregar mecánicos
               </button>
             )}
-            {nextEstado === "listas" &&
+            {orden.orden?.estado === "en_diagnostico" &&
               user?.rol === "administrador" && (
                 <button
                   className="text-left p-1 rounded hover:bg-background-800 transition duration-300 ease-out shrink-0"
                   onClick={() => {
                     setDropdownVisible(false);
-                    diagnosticoModal.openModal(orden.orden._id);
+                    diagnosticoModal.openModal(
+                      orden.orden._id,
+                    );
                   }}
                 >
                   Levantar diagnóstico
                 </button>
               )}
+            {orden.orden?.estado ===
+              "esperando_refacciones" && (
+              <button
+                className="text-left p-1 rounded hover:bg-background-800 transition duration-300 ease-out shrink-0"
+                onClick={() => {
+                  setDropdownVisible(false);
+                  complementosModal.openModal(
+                    orden.orden._id,
+                  );
+                }}
+              >
+                Agregar complementos
+              </button>
+            )}
             {(orden.tag === "pendientes" ||
               orden.tag === "recibidas") && (
               <button

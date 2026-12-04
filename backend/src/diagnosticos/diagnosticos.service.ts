@@ -33,8 +33,9 @@ export class DiagnosticosService {
         .findById(id)
         .populate(
           'responsable',
-          'correo nombre apellidoP apellidoM nombreCompleto',
+          'correo nombre apellidoP apellidoM perfilFoto nombreCompleto',
         )
+        .lean({ virtuals: true })
         .exec();
       if (!diagnostico) {
         this.logger.warn({ id }, 'Diagnostico no encontrado');
@@ -86,7 +87,7 @@ export class DiagnosticosService {
       orden.diagnostico = savedDiagnostico._id;
       orden.estado = requireRefacciones
         ? OrdenEstado.REFACCIONES
-        : OrdenEstado.PENDIENTE;
+        : OrdenEstado.DIAGNOSTICO;
       orden.updatedBy = new Types.ObjectId(user.sub);
 
       await orden.save();

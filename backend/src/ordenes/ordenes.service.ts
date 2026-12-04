@@ -93,14 +93,12 @@ export class OrdenesService {
           path: 'diagnostico',
           populate: {
             path: 'responsable',
-            populate: {
-              path: 'nombreCompleto nombre apellidoP apellidoM correo _id perfil_foto',
-            },
+            select: 'nombre apellidoP apellidoM correo _id perfilFoto ',
           },
         })
         .populate(
           'mecanicosAsignados',
-          'correo nombre apellidoP apellidoM nombreCompleto',
+          'correo nombre apellidoP apellidoM perfilFoto nombreCompleto',
         )
         .exec();
       return ApiResponse.success(data, 'órdenes obtenidas correctamente');
@@ -164,14 +162,13 @@ export class OrdenesService {
           path: 'diagnostico',
           populate: {
             path: 'responsable',
-            populate: {
-              path: 'nombreCompleto nombre apellidoP apellidoM correo _id perfil_foto',
-            },
+            select:
+              'nombre apellidoP apellidoM correo _id perfilFoto nombreCompleto',
           },
         })
         .populate(
           'mecanicosAsignados',
-          'correo nombre apellidoP apellidoM nombreCompleto',
+          'correo nombre apellidoP apellidoM perfilFoto nombreCompleto',
         )
         .exec();
       return ApiResponse.success(data, 'órdenes obtenidas correctamente');
@@ -207,14 +204,13 @@ export class OrdenesService {
           path: 'diagnostico',
           populate: {
             path: 'responsable',
-            populate: {
-              path: 'nombreCompleto nombre apellidoP apellidoM correo _id perfil_foto',
-            },
+            select:
+              'nombre apellidoP apellidoM correo _id perfilFoto nombreCompleto',
           },
         })
         .populate(
           'mecanicosAsignados',
-          'correo nombre apellidoP apellidoM nombreCompleto',
+          'correo nombre apellidoP apellidoM pefilFoto nombreCompleto',
         )
         .exec();
       if (!orden) {
@@ -272,14 +268,13 @@ export class OrdenesService {
             path: 'diagnostico',
             populate: {
               path: 'responsable',
-              populate: {
-                path: 'nombreCompleto nombre apellidoP apellidoM correo _id perfil_foto',
-              },
+              select:
+                'nombre apellidoP apellidoM correo _id perfilFoto nombreCompleto',
             },
           })
           .populate(
             'mecanicosAsignados',
-            'correo nombre apellidoP apellidoM nombreCompleto',
+            'correo nombre apellidoP apellidoM perfilFoto nombreCompleto',
           )
           .sort({ createdAt: -1, _id: -1 })
           .skip(skip)
@@ -1033,20 +1028,31 @@ export class OrdenesService {
     switch (estado) {
       case OrdenEstado.PENDIENTE:
       case OrdenEstado.DIAGNOSTICO:
-      case OrdenEstado.REFACCIONES:
         if (existing.mecanicosAsignados.length === 0) {
           throw new BussinessException(
             'No se han asignado mecánicos a la órden',
           );
         }
         break;
-      case OrdenEstado.LISTO:
+      case OrdenEstado.REFACCIONES:
+        if (existing.mecanicosAsignados.length === 0) {
+          throw new BussinessException(
+            'No se han asignado mecánicos a la órden',
+          );
+        }
         if (
-          existing.estado !== OrdenEstado.DIAGNOSTICO &&
-          existing.estado !== OrdenEstado.REFACCIONES
+          existing.diagnostico === null ||
+          existing.estado !== OrdenEstado.DIAGNOSTICO
         ) {
           throw new BussinessException(
-            'La órden debe estar en diagnóstico o esperando refacciones para ser marcada como lista',
+            'La órden necesita un diagnóstico para continuar',
+          );
+        }
+        break;
+      case OrdenEstado.LISTO:
+        if (existing.estado !== OrdenEstado.REFACCIONES) {
+          throw new BussinessException(
+            'La órden debe tener los complementos asingados para ser marcada como lista',
           );
         }
         if (
@@ -1066,9 +1072,11 @@ export class OrdenesService {
         break;
       case OrdenEstado.CANCELADO:
         if (
-          existing.estado === OrdenEstado.PENDIENTE ||
+          existing.estado === OrdenEstado.LISTO ||
           existing.estado === OrdenEstado.DIAGNOSTICO ||
-          existing.estado === OrdenEstado.REFACCIONES
+          existing.estado === OrdenEstado.REFACCIONES ||
+          existing.estado === OrdenEstado.ENTREGADO ||
+          existing.estado === OrdenEstado.CANCELADO
         ) {
           throw new BussinessException(
             'No se puede cancelar una órden que ya está fue atendida o entregada',

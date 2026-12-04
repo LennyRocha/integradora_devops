@@ -24,7 +24,7 @@ export class DiagnosticosController {
   @HasRol(['todos'])
   @ApiBearerAuth()
   @ApiOperation({
-    summary: 'Consultar el perfil de un usuario',
+    summary: 'Consultar un diagnóstico por ID',
   })
   @Get(':id')
   findOne(@Param('id', ParseObjectIdPipe) id: string) {
@@ -34,7 +34,7 @@ export class DiagnosticosController {
   @HasRol(['todos'])
   @ApiBearerAuth()
   @ApiOperation({
-    summary: 'Consultar el perfil de un usuario',
+    summary: 'Crear un nuevo diagnóstico',
   })
   @Post(':id')
   postOne(
@@ -51,7 +51,7 @@ export class DiagnosticosController {
   @HasRol(['todos'])
   @ApiBearerAuth()
   @ApiOperation({
-    summary: 'Consultar el perfil de un usuario',
+    summary: 'Eliminar un diagnóstico por ID',
   })
   @Delete(':id')
   delete(

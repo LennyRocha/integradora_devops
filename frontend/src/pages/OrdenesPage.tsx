@@ -149,7 +149,7 @@ export default function OrdenesPage({
             icon: "plus",
           }}
         />
-        <AnimatedSection className="flex snap-x snap-mandatory gap-4 overflow-x-auto lg:grid lg:grid-cols-4 grid-rows-1 lg:overflow-visible min-h-full ">
+        <AnimatedSection className="flex snap-x snap-mandatory gap-4 overflow-x-auto lg:grid lg:grid-cols-4 grid-rows-1 lg:overflow-visible min-h-full flex-1 ">
           <DragDropProvider
             onDragEnd={(event) => {
               if (event.canceled) return;

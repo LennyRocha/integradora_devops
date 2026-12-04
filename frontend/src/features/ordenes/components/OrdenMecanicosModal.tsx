@@ -20,6 +20,7 @@ import Modal from "../../../ui/Modal";
 import type { Mecanico } from "../../users/types/Mecanico";
 import Chip from "../../../ui/Chip";
 import LoadingWrapper from "../../../ui/LoadingWrapper";
+import MandatoryFieldsSpan from "../../../ui/MandatoryFieldsSpan";
 
 export default function OrdenMecanicosModal({
   open,
@@ -174,6 +175,9 @@ export default function OrdenMecanicosModal({
                   />
                 ) : null;
               })}
+          </div>
+          <div className="flex w-full justify-start items-center">
+            <MandatoryFieldsSpan />
           </div>
         </LoadingWrapper>
       </Modal.Body>
