@@ -19,7 +19,7 @@ const TableroCol = ({
   const variantConfig = {
     recibidas: {
       title: "Recibidas",
-      color: "bg-red-500",
+      color: "bg-orange-500",
       ariaLabelledBy: "tkb-recieved-title",
     },
     pendientes: {
