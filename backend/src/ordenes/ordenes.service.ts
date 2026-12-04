@@ -210,7 +210,7 @@ export class OrdenesService {
         })
         .populate(
           'mecanicosAsignados',
-          'correo nombre apellidoP apellidoM pefilFoto nombreCompleto',
+          'correo nombre apellidoP apellidoM perfilFoto nombreCompleto',
         )
         .exec();
       if (!orden) {
