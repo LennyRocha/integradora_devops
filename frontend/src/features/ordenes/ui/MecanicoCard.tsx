@@ -94,7 +94,7 @@ const MecanicoCardView = ({ orden }: Readonly<Props>) => {
         <Button
           size="medium"
           onClick={() =>
-            navigate(`/mecanico/${orden._id}`, {
+            navigate(`/mecanico/ordenes/${orden._id}`, {
               state: { from: pathname },
             })
           }
