@@ -54,6 +54,16 @@ export default function OrdenMecanicosModal({
     onSuccess: (response) => {
       client
         .invalidateQueries({
+          queryKey: ["ordenes:mecanico"],
+        })
+        .catch(console.error);
+      client
+        .invalidateQueries({
+          queryKey: ["ordenes"],
+        })
+        .catch(console.error);
+      client
+        .invalidateQueries({
           queryKey: ["ordenes"],
           exact: true,
         })

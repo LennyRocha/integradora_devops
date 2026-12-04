@@ -70,6 +70,11 @@ export default function DiagnosticoModal({
         .catch(console.error);
       client
         .invalidateQueries({
+          queryKey: ["orden"],
+        })
+        .catch(console.error);
+      client
+        .invalidateQueries({
           queryKey: ["ordenes"],
           exact: true,
         })

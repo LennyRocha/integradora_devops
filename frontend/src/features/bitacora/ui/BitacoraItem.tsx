@@ -25,6 +25,7 @@ const BitacoraItem = ({ mov }: Props) => {
           <Avatar
             size={56}
             src={mov.usuario?.perfilFoto?.url}
+            name={mov.usuario?.nombre}
           />
         </div>
         <div className="flex flex-col gap-1 items-start justify-center w-full">
