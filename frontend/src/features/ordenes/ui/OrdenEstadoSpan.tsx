@@ -14,14 +14,15 @@ const OrdenEstadoSpan = ({ estado }: Props) => {
     cancelado: "text-red-500 bg-red-900/20",
   };
   let text = estado.toPascalCase();
+  if (estado === "pendiente") text = "Asignada";
   if (estado === "esperando_refacciones")
-    text = "Esperando refacciones";
+    text = "Pendiente";
   if (estado === "en_diagnostico") text = "En diagnóstico";
   return (
     <span
       className={
         color[estado] +
-        " font-semibold text-sm capitalize p-1.5 rounded-md"
+        " font-semibold text-sm capitalize p-1.5 rounded-md text-left transition-colors duration-300 ease-out"
       }
     >
       {text}
