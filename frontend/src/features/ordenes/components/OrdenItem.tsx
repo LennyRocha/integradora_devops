@@ -66,20 +66,6 @@ export const OrderCardView = ({
   const diagnosticoModal = useModal();
   const complementosModal = useModal();
 
-  const showAlert = React.useMemo(() => {
-    if (orden.tag !== "listas")
-      return orden.orden.mecanicosAsignados.length === 0;
-    if (orden.tag === "listas")
-      return (
-        orden.orden.diagnostico === null ||
-        orden.orden.diagnostico === undefined
-      );
-  }, [
-    orden.orden.diagnostico,
-    orden.orden.mecanicosAsignados.length,
-    orden.tag,
-  ]);
-
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { user } = useAuth();
@@ -155,7 +141,7 @@ export const OrderCardView = ({
             anchorRef={ref}
             visible={dropdownVisible}
             align={isSm ? "center" : "right"}
-            width={ isSm ? 200 : 250}
+            width={isSm ? 200 : 250}
             layoutId={`card_dd_${orden.orden._id}`}
           >
             <button
@@ -248,13 +234,6 @@ export const OrderCardView = ({
       <small className="text-left w-full text-surface-400 font-light">
         {vehiculoText}
       </small>
-      {showAlert && (
-        <small className="text-left w-full text-red-500 font-light">
-          {orden.tag === "revision"
-            ? "¡Diagnóstico pendiente!"
-            : "¡Sin mecánicos asignados!"}
-        </small>
-      )}
       <div className="flex gap-2 items-center justify-between w-full">
         <OrdenEstadoSpan estado={orden.orden.estado} />
         <Button
