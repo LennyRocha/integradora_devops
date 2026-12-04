@@ -72,6 +72,16 @@ export default function NewClienteVehicleModal({
     },
     onSuccess: (response) => {
       client
+        .invalidateQueries({
+          queryKey: ["clientes:vehiculos", clienteId],
+        })
+        .catch(console.error);
+      client
+        .invalidateQueries({
+          queryKey: ["clientes:buscar"],
+        })
+        .catch(console.error);
+      client
         .invalidateQueries({ queryKey: ["clientes"] })
         .then(() => {
           toast.success(

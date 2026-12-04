@@ -62,6 +62,11 @@ export default function NewClienteModal({
     },
     onSuccess: (response) => {
       client
+        .invalidateQueries({
+          queryKey: ["clientes:buscar"],
+        })
+        .catch(console.error);
+      client
         .invalidateQueries({ queryKey: ["clientes"] })
         .then(() => {
           toast.success(`!${response.data.message}!`);
@@ -149,36 +154,36 @@ export default function NewClienteModal({
               errorBack?.errores?.apellidoM?.join(", ")
             }
           />
-        <Controller
-          control={control}
-          name="telefono"
-          render={({ field }) => (
-            <MediumInput
-              placeholder="XXX XXX XX XX"
-              label="Número de teléfono del cliente"
-              required
-              type="tel"
-              maxLength={13}
-              value={formatPhoneNumber(field.value ?? "")}
-              onChange={(e) =>
-                field.onChange(
-                  e.target.value
-                    .replace(/\D/g, "")
-                    .slice(0, 10),
-                )
-              }
-              onBlur={field.onBlur}
-              fullWidth
-              isError={
-                !!errors.telefono || errorBack !== null
-              }
-              errorMessage={
-                errors.telefono?.message ||
-                errorBack?.errores?.telefono?.join(", ")
-              }
-            />
-          )}
-        />
+          <Controller
+            control={control}
+            name="telefono"
+            render={({ field }) => (
+              <MediumInput
+                placeholder="XXX XXX XX XX"
+                label="Número de teléfono del cliente"
+                required
+                type="tel"
+                maxLength={13}
+                value={formatPhoneNumber(field.value ?? "")}
+                onChange={(e) =>
+                  field.onChange(
+                    e.target.value
+                      .replace(/\D/g, "")
+                      .slice(0, 10),
+                  )
+                }
+                onBlur={field.onBlur}
+                fullWidth
+                isError={
+                  !!errors.telefono || errorBack !== null
+                }
+                errorMessage={
+                  errors.telefono?.message ||
+                  errorBack?.errores?.telefono?.join(", ")
+                }
+              />
+            )}
+          />
         </div>
         <MandatoryFieldsSpan />
       </Modal.Body>

@@ -26,6 +26,11 @@ export default function StatusClienteDialog({
       apiProtected.patch(`/clientes/status/${id}`),
     onSuccess: (response) => {
       client
+        .invalidateQueries({
+          queryKey: ["clientes:buscar"],
+        })
+        .catch(console.error);
+      client
         .invalidateQueries({ queryKey: ["clientes"] })
         .then(() => {
           close();
