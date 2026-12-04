@@ -65,6 +65,11 @@ export default function DiagnosticoModal({
     onSuccess: (response) => {
       client
         .invalidateQueries({
+          queryKey: ["ordenes:mecanico"],
+        })
+        .catch(console.error);
+      client
+        .invalidateQueries({
           queryKey: ["ordenes"],
           exact: true,
         })

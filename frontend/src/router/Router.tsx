@@ -19,6 +19,7 @@ import DashboardPage from "../pages/DashboardPage";
 import { roleBread } from "../utils/roleBread";
 import OrdenDetailsPage from "../pages/OrdenDetailsPage";
 import OrdenNewPage from "../pages/OrdenNewPage";
+import MecanicoDashboard from "../pages/MecanicoDashboard";
 
 export default function AppRouter() {
   return (
@@ -241,7 +242,7 @@ export default function AppRouter() {
               <ProtectedRoute
                 title="Inicio"
                 rol="mecanico"
-                component={<div>Tablero de mecanico</div>}
+                component={<MecanicoDashboard />}
               />
             }
           />
