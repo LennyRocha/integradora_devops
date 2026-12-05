@@ -26,6 +26,7 @@ type Props = {
   canDrag: boolean;
   nextEstado: TableroSection | null;
   prevEstado: TableroSection | null;
+  isPlaceholder?: boolean;
 };
 
 export const OrdenItem = ({
@@ -33,6 +34,7 @@ export const OrdenItem = ({
   canDrag = true,
   nextEstado,
   prevEstado,
+  isPlaceholder = false,
 }: Readonly<Props>) => {
   const { ref } = useDraggable({
     id: orden.orden._id,
@@ -46,6 +48,7 @@ export const OrdenItem = ({
         canDrag={canDrag}
         nextEstado={nextEstado}
         prevEstado={prevEstado}
+        isPlaceholder={isPlaceholder}
       />
     </li>
   );
@@ -53,6 +56,7 @@ export const OrdenItem = ({
 
 export const OrderCardView = ({
   orden,
+  isPlaceholder = false,
 }: Readonly<Props>) => {
   const isSm = useWatchResize({
     pixeles: 640,
@@ -116,9 +120,17 @@ export const OrderCardView = ({
   const ref = React.useRef<HTMLButtonElement>(null);
 
   return (
-    <div className="w-full p-2 border rounded-md border-surface-700 bg-background-900 flex flex-col items-center justify-center gap-1 cursor-grab">
+    <div
+      className={`w-full p-2 border rounded-md border-surface-700 bg-background-900 flex flex-col items-center justify-center gap-1 ${isPlaceholder ? "border-primary-600 cursor-grabbing" : "cursor-grab hover:border-primary-600 transition duration-300 ease-out group"}`}
+    >
       <div className="flex gap-2 items-center justify-between w-full">
-        <span className="text-md font-semibold text-foreground-500">
+        <span
+          className={
+            isPlaceholder
+              ? " text-primary-600 text-md font-semibold text-foreground-500 transition duration-300 ease-out"
+              : "text-md font-semibold text-foreground-500 transition duration-300 ease-out group-hover:text-primary-600"
+          }
+        >
           Órden #{orden.orden.numOrden}
         </span>
         <DropdownParent id={`card_dd_${orden.orden._id}`}>

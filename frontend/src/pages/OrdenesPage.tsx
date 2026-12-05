@@ -318,6 +318,7 @@ export default function OrdenesPage({
                     canDrag={false}
                     nextEstado={null}
                     prevEstado={null}
+                    isPlaceholder={true}
                   />
                 );
               }}
