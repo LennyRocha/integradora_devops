@@ -20,6 +20,11 @@ import { roleBread } from "../utils/roleBread";
 import OrdenDetailsPage from "../pages/OrdenDetailsPage";
 import OrdenNewPage from "../pages/OrdenNewPage";
 import MecanicoDashboard from "../pages/MecanicoDashboard";
+import {
+  ForbiddenPage,
+  NotFoundPage,
+  ServerErrorPage,
+} from "../pages/ErrorPages";
 
 export default function AppRouter() {
   return (
@@ -272,7 +277,7 @@ export default function AppRouter() {
           element={<div>Acceso denegado</div>}
         />
         {/* Not found */}
-        <Route path="*" element={<div>Not Found</div>} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );
