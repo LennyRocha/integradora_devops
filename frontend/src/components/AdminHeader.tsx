@@ -82,11 +82,19 @@ export default function AdminHeader({
       >
         <Menu size={18} />
       </Button>
-      <img
-        src="/favicon.svg"
-        alt="logo"
-        className="w-13 object-cover min-md:hidden"
-      />
+      <div className="flex gap-2 items-center justify-start min-md:hidden">
+        <img
+          src="/favicon.svg"
+          alt="logo"
+          className="w-13 object-cover"
+        />
+        <div className="flex flex-col gap-0.5 items-start justify-center">
+          <h5>El chino</h5>
+          <small className="text-surface-400">
+            Taller mecánico
+          </small>
+        </div>
+      </div>
       <DropdownParent id="user_dd">
         <button
           className="flex items-center gap-1 rounded  hover:inset-shadow-2xl inset-shadow-gray-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600  transition duration-100 ease-in-out  py-1 px-2"

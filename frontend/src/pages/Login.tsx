@@ -101,11 +101,11 @@ export default function Login() {
             <img
               src="/favicon.svg"
               alt="logo"
-              className="w-56 max-lg:w-48 object-cover"
+              className="w-48 max-lg:w-48 object-cover"
               draggable={false}
             />
           </div>
-          <h3>Iniciar sesión</h3>
+          <h2>Iniciar sesión</h2>
           <form
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col space-y-2"

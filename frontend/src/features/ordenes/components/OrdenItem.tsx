@@ -73,7 +73,7 @@ export const OrderCardView = ({
   const path =
     user?.rol === "administrador"
       ? "/admin/ordenes"
-      : "/ordenes";
+      : "/recepcion/ordenes";
 
   const vehiculos = orden.orden.cliente.vehiculos;
   const vehiculo = vehiculos.find(

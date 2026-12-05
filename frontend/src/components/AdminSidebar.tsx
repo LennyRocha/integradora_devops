@@ -32,7 +32,10 @@ export default function AdminSidebar() {
           alt="logo"
           className="w-13 object-cover"
         />
-        <h5>Menú</h5>
+        <div className="flex flex-col gap-0.5 items-start justify-center">
+          <h5>El chino</h5>
+          <small className="text-surface-400">Taller mecánico</small>
+        </div>
       </div>
       <div className="w-full border-t border-surface-800" />
       <SidebarItem
