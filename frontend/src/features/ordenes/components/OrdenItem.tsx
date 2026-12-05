@@ -84,7 +84,7 @@ export const OrderCardView = ({
     (v) => v._id === orden.orden.vehiculo,
   );
   const vehiculoText = vehiculo
-    ? `${vehiculo.vehiculo.marca} ${vehiculo.vehiculo.modelo} ${vehiculo.vehiculo.ano}`
+    ? `${vehiculo.vehiculo.marca} ${vehiculo.vehiculo.modelo} ${vehiculo.vehiculo.ano} (${vehiculo.placas})`
     : "No disponible";
 
   const [dropdownVisible, setDropdownVisible] =

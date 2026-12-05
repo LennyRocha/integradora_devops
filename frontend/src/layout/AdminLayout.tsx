@@ -34,9 +34,7 @@ export default function AdminLayout() {
   const { user } = useAuth();
   const { abort } = useSSE({
     url: "/sse/ordenes",
-    onopen() {
-      console.log("SSE connection opened");
-    },
+    onopen() {},
     onmessage(msg) {
       if (msg.data) {
         const data: OrdenEvent = JSON.parse(msg.data);
@@ -57,19 +55,24 @@ export default function AdminLayout() {
               }
             />
           ));
-          audio.play().catch(console.error);
-          client
-            .invalidateQueries({ queryKey: ["ordenes"] })
-            .catch(console.error);
+          audio.pause();
+          audio.currentTime = 0;
+
+          audio.play().catch((error) => {
+            console.error(
+              "Error reproduciendo notificación:",
+              error.name,
+              error.message,
+            );
+          });
         }
+        client
+          .invalidateQueries({ queryKey: ["ordenes"] })
+          .catch(console.error);
       }
     },
-    onerror(err) {
-      console.error("SSE error:", err);
-    },
-    onclose() {
-      console.log("SSE connection closed");
-    },
+    onerror() {},
+    onclose() {},
   });
 
   React.useEffect(() => {
