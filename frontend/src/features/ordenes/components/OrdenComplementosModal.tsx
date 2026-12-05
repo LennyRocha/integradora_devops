@@ -46,7 +46,7 @@ export default function OrdenComplementosModal({
   const [errorBack, setErrorBack] = React.useState<RespuestaInvalida | null>(null);
 
   const serviciosQuery = useQuery({
-    queryKey: ["servicios"],
+    queryKey: ["servicios", "catalogo"],
     queryFn: () =>
       apiProtected.get("/servicios/buscar").then((res) => res.data.data as ServicioType[]),
     enabled: open,
@@ -228,7 +228,7 @@ export default function OrdenComplementosModal({
                 <MediumInput label="Costo unitario" placeholder="0.00" type="number" min="0" step="0.01" value={draft.costo} onChange={(event) => setDraft((current) => ({ ...current, costo: event.target.value }))} fullWidth />
                 <MediumInput label="Cantidad" type="number" min="1" step="1" value={draft.cantidad} onChange={(event) => setDraft((current) => ({ ...current, cantidad: event.target.value }))} fullWidth />
               </div>
-              <Button block onClick={addRefaccion} disabled={refacciones.length >= 20}>
+              <Button fullWidth onClick={addRefaccion} disabled={refacciones.length >= 20}>
                 <Plus size={16} /> Agregar refacción
               </Button>
             </div>
