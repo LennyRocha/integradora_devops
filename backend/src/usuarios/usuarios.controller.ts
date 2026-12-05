@@ -52,7 +52,7 @@ export class UsuariosController {
     return this.service.findAll(query);
   }
 
-  @HasRol(['administrador'])
+  @HasRol(['administrador', 'recepcionista'])
   @ApiBearerAuth()
   @ApiOperation({
     summary: 'Consultar mecánicos disponibles  para administración',

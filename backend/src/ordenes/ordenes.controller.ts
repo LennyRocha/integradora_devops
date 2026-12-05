@@ -47,7 +47,7 @@ export class OrdenesController {
 
   @HasRol(['mecanico'])
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Consultar lista de órdenes para administración' })
+  @ApiOperation({ summary: 'Consultar lista de órdenes por mecánico' })
   @Get('mecanico/:mecanicoId')
   findAllByMecanico(
     @Param('mecanicoId', ParseObjectIdPipe) mecanicoId: string,
@@ -134,7 +134,7 @@ export class OrdenesController {
     return this.service.addPhotos(id, payload, user, ip, files);
   }
 
-  @HasRol(['administrador'])
+  @HasRol(['administrador', 'recepcionista'])
   @ApiBearerAuth()
   @ApiOperation({
     summary: 'Cambiar estado de una orden de servicio según su progreso',
