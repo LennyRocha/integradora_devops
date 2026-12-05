@@ -1,5 +1,3 @@
-import CustomLink from "./Link";
-
 export const TituloSeccion = ({
   text,
 }: {
