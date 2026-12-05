@@ -18,6 +18,7 @@ import OrdenConfirmarModal from "./OrdenConfirmarModal";
 import OrdenNotasModal from "./OrdenNotasModal";
 import OrdenFotosModal from "./OrdenFotosModal";
 import DiagnosticoModal from "./DiagnosticoModal";
+import OrdenComplementosModal from "./OrdenComplementosModal";
 
 type Props = {
   orden: OrdenCard;
@@ -54,6 +55,7 @@ export const OrderCardView = ({
   nextEstado,
 }: Readonly<Props>) => {
   const fotosModal = useModal();
+  const complementosModal = useModal();
   const mecanicosModal = useModal();
   const notasModal = useModal();
   const cancelarModal = useModal();
@@ -152,6 +154,15 @@ export const OrderCardView = ({
             width={200}
             layoutId={`card_dd_${orden.orden._id}`}
           >
+            <button
+              className="text-left p-1 rounded hover:bg-background-800 transition duration-300 ease-out shrink-0"
+              onClick={() => {
+                setDropdownVisible(false);
+                complementosModal.openModal(orden.orden._id);
+              }}
+            >
+              Agregar complementos
+            </button>
             <button
               className="text-left p-1 rounded hover:bg-background-800 transition duration-300 ease-out shrink-0"
               onClick={() => {
@@ -260,6 +271,13 @@ export const OrderCardView = ({
         open={entregarModal.isOpen}
         close={entregarModal.closeModal}
         id={orden.orden._id}
+      />
+      <OrdenComplementosModal
+        open={complementosModal.isOpen}
+        close={complementosModal.closeModal}
+        id={orden.orden._id}
+        serviciosActuales={orden.orden.servicios}
+        refaccionesActuales={orden.orden.refacciones}
       />
       <OrdenFotosModal
         open={fotosModal.isOpen}
