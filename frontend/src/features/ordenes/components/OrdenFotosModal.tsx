@@ -45,7 +45,6 @@ export default function OrdenFotosModal({
   const fotos = list ?? [];
   const remainingSlots = Math.max(0, MAX_FOTOS - fotos.length);
   const availableSlots = Math.max(0, remainingSlots - files.length);
-  const isBusy = uploadMutationPendingPlaceholder;
 
   React.useEffect(() => {
     const urls = files.map((file) => URL.createObjectURL(file));
