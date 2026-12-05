@@ -17,7 +17,7 @@ const OrdenEstadoSpan = ({ estado }: Props) => {
   if (estado === "pendiente") text = "Asignada";
   if (estado === "esperando_refacciones")
     text = "Pendiente";
-  if (estado === "en_diagnostico") text = "En diagnóstico";
+  if (estado === "en_diagnostico") text = "Atendiendo";
   return (
     <span
       className={

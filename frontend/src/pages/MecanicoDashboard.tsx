@@ -69,7 +69,17 @@ export default function MecanicoDashboard() {
         }
         if (data.event === "orden.mecanicos") {
           const mecanicos = data.data.to as string[];
-          if (!mecanicos.includes(user?.id ?? ""))
+          if (!mecanicos.includes(user?.id ?? "")) {
+            audio.pause();
+            audio.currentTime = 0;
+
+            audio.play().catch((error) => {
+              console.error(
+                "Error reproduciendo notificación:",
+                error.name,
+                error.message,
+              );
+            });
             toast.custom((t) => (
               <ToastAccion
                 t={t}
@@ -79,7 +89,9 @@ export default function MecanicoDashboard() {
                 closeText="Aceptar"
               />
             ));
-          audio.play().catch(console.error);
+          } else {
+            refetch().catch(console.error);
+          }
           client
             .invalidateQueries({
               queryKey: ["ordenes:mecanico"],
