@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   AlertTriangle,
@@ -39,8 +40,8 @@ function ErrorLayout({
   title: string;
   description: string;
   accent: string;
-  children?: React.ReactNode;
-  visual: React.ReactNode;
+  children?: ReactNode;
+  visual: ReactNode;
 }) {
   return (
     <main className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-background-950 px-5 py-12 text-left text-surface-200">
