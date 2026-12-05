@@ -1,12 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import {
-  IsDecimal,
-  IsNotEmpty,
-  IsNumber,
-  Max,
-  MaxLength,
-} from 'class-validator';
-import { Types } from 'mongoose';
+import { Min, IsNotEmpty, IsNumber, Max, MaxLength } from 'class-validator';
 
 export class CreateRefactionDto {
   @ApiProperty({ example: 'Cambio de aceite' })
@@ -28,19 +21,19 @@ export class CreateRefactionDto {
   descripcion!: string;
 
   @ApiProperty({ example: 100 })
-  @IsNotEmpty({
-    message: 'El costo es obligatorio',
-  })
-  @IsDecimal(
-    { decimal_digits: '0,2', force_decimal: false, locale: 'en-US' },
+  @IsNumber(
+    { maxDecimalPlaces: 2 },
     {
-      message: 'El costo debe ser un número decimal',
+      message: 'El costo debe ser un número con hasta 2 decimales',
     },
   )
-  @Max(999999.99, {
-    message: 'El costo no puede ser mayor a 999999.99',
+  @Min(0.01, {
+    message: 'El costo debe ser mayor a 0',
   })
-  costo!: Types.Decimal128;
+  @Max(999999.99, {
+    message: 'El costo no puede superar 999999.99',
+  })
+  costo!: number;
 
   @ApiProperty({ example: 10 })
   @IsNotEmpty({

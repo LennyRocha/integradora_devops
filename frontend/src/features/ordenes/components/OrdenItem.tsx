@@ -18,6 +18,7 @@ import OrdenConfirmarModal from "./OrdenConfirmarModal";
 import OrdenNotasModal from "./OrdenNotasModal";
 import OrdenFotosModal from "./OrdenFotosModal";
 import DiagnosticoModal from "./DiagnosticoModal";
+import OrdenComplementosModal from "./OrdenComplementosModal";
 import useWatchResize from "../../../hooks/useWatchResize";
 
 type Props = {
@@ -261,6 +262,13 @@ export const OrderCardView = ({
         open={entregarModal.isOpen}
         close={entregarModal.closeModal}
         id={orden.orden._id}
+      />
+      <OrdenComplementosModal
+        open={complementosModal.isOpen}
+        close={complementosModal.closeModal}
+        id={orden.orden._id}
+        serviciosActuales={orden.orden.servicios}
+        refaccionesActuales={orden.orden.refacciones}
       />
       <OrdenFotosModal
         open={fotosModal.isOpen}

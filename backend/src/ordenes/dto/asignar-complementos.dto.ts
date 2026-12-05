@@ -2,16 +2,19 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   IsArray,
-  IsMongoId,
   IsNotEmpty,
   IsOptional,
   MaxLength,
   ValidateNested,
 } from 'class-validator';
-import { IsUniquePrimitiveArray } from 'src/config/decorators/isUniqueArray.decorator';
+import {
+  IsUniquePrimitiveArray,
+  IsUniqueObjectArray,
+} from 'src/config/decorators/isUniqueArray.decorator';
 import { MaxArraySize } from 'src/config/decorators/maxArraySize.decorator';
 import { MinArraySize } from 'src/config/decorators/minArraySize.decorator';
 import { CreateRefactionDto } from 'src/refacciones/dto/create-refaction.dto';
+import { ServicioPayload } from '../interfaces/servicio-payload';
 
 export class AsignarComplementosDto {
   @ApiProperty({ example: ['servicio1', 'servicio2'] })
@@ -21,7 +24,7 @@ export class AsignarComplementosDto {
   @IsArray({
     message: 'Los servicios deben ser un array',
   })
-  @IsUniquePrimitiveArray({
+  @IsUniqueObjectArray<ServicioPayload>('_id', {
     message: 'Los servicios no pueden repetirse',
   })
   @MinArraySize(1, {
@@ -30,11 +33,7 @@ export class AsignarComplementosDto {
   @MaxArraySize(20, {
     message: 'No puede haber más de 20 servicios',
   })
-  @IsMongoId({
-    each: true,
-    message: 'Cada servicio debe ser un ObjectId válido',
-  })
-  servicios!: string[];
+  servicios!: ServicioPayload[];
 
   @ApiProperty({ type: [CreateRefactionDto] })
   @IsNotEmpty({

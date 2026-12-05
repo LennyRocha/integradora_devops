@@ -27,6 +27,8 @@ import CustomLink from "../ui/Link";
 import OrdenFoto from "../ui/OrdenFoto";
 import useGoBack from "../hooks/useGoBack";
 import formatDate from "../utils/formatDate";
+import type { ServicioType } from "../features/servicios/types/Servicio";
+import type { Refaccion } from "../features/refacciones/types/Refaccion";
 
 export default function OrdenDetailsPage({
   bread,
@@ -46,18 +48,24 @@ export default function OrdenDetailsPage({
     }
   };
 
-  const { data, isLoading, isError, error, refetch, isFetching } =
-    useQuery({
-      queryKey: ["orden", id],
-      queryFn: () =>
-        apiProtected
-          .get(`/ordenes/${id}`)
-          .then(
-            (res) => res.data as ApiResponse<OrdenServicio>,
-          ),
-      placeholderData: (previousData) => previousData,
-      enabled: !!id,
-    });
+  const {
+    data,
+    isLoading,
+    isError,
+    error,
+    refetch,
+    isFetching,
+  } = useQuery({
+    queryKey: ["orden", id],
+    queryFn: () =>
+      apiProtected
+        .get(`/ordenes/${id}`)
+        .then(
+          (res) => res.data as ApiResponse<OrdenServicio>,
+        ),
+    placeholderData: (previousData) => previousData,
+    enabled: !!id,
+  });
 
   const vehiculo = data?.data?.cliente.vehiculos.find(
     (v) => v._id === data?.data?.vehiculo,
@@ -83,7 +91,9 @@ export default function OrdenDetailsPage({
       />
     );
   return (
-    <LoadingWrapper loading={isLoading && !data && isFetching}>
+    <LoadingWrapper
+      loading={isLoading && !data && isFetching}
+    >
       <article
         className="flex flex-col gap-6 p-4"
         aria-label="Panel de dashboard de administración del taller"
@@ -233,59 +243,38 @@ export default function OrdenDetailsPage({
                 }
                 label="Asignado a"
                 content={
-                  data?.data?.mecanicosAsignados.length ? (
-                    data?.data?.mecanicosAsignados.map(
-                      (mecanico) => (
-                        <div
-                          key={mecanico._id}
-                          className="max-w-75 w-full"
-                        >
+                  <div className="max-w-75 w-full flex flex-col gap-2 items-start justify-start">
+                    {data?.data?.mecanicosAsignados
+                      .length ? (
+                      data?.data?.mecanicosAsignados.map(
+                        (mecanico) => (
                           <MecanicoItem
+                            key={mecanico._id}
                             mecanico={mecanico}
                             isCurrentUser={
                               user?.id === mecanico._id
                             }
                           />
-                        </div>
-                      ),
-                    )
-                  ) : (
-                    <span className=" font-light text-left">
-                      No hay mecánicos asignados
-                    </span>
-                  )
+                        ),
+                      )
+                    ) : (
+                      <span className=" font-light text-left">
+                        No hay mecánicos asignados
+                      </span>
+                    )}
+                  </div>
                 }
               />
             ) : (
               <>
-                {data?.data?.servicios.map((servicio) => (
-                  <div
-                    key={servicio._id}
-                    className="flex flex-row justify-between gap-4 items-start w-full grow"
-                  >
-                    <p className="text-right font-normal">
-                      {servicio.nombre}
-                    </p>
-                    <p className="text-right font-normal">
-                      ${servicio.costo} MXN
-                    </p>
-                  </div>
-                ))}
-                {data?.data?.refacciones.map(
-                  (refaccion, index) => (
-                    <div
-                      key={`${refaccion.nombre}-${index}`}
-                      className="flex flex-row justify-between gap-4 items-start w-full"
-                    >
-                      <p className="text-right font-normal">
-                        {refaccion.nombre}
-                      </p>
-                      <p className="text-right font-normal">
-                        ${refaccion.costo} MXN
-                      </p>
-                    </div>
-                  ),
-                )}
+                <ServiciosSummary
+                  servicios={data?.data?.servicios ?? []}
+                />
+                <RefaccionesSummary
+                  refacciones={
+                    data?.data?.refacciones ?? []
+                  }
+                />
               </>
             )}
           </AnimatedSection>
@@ -413,4 +402,74 @@ const NotasList = ({ notas }: { notas: string[] }) => {
   return notas.map((nota, index) => (
     <Nota key={`${nota}-${index}`} nota={nota} />
   ));
+};
+
+const ServiciosSummary = ({
+  servicios,
+}: {
+  servicios: ServicioType[];
+}) => {
+  const isSm = useWatchResize({
+    pixeles: 640,
+    metrica: "max",
+  });
+
+  return (
+    <ItemContenido
+      orientation={isSm ? "vertical" : "horizontal"}
+      label="Servicios"
+      content={
+        <div className="w-full flex flex-col gap-2 items-start justify-start max-w-md">
+          {servicios.map((servicio) => (
+            <div
+              key={servicio._id}
+              className="flex flex-row justify-between gap-4 items-start w-full grow"
+            >
+              <p className="text-right font-normal">
+                {servicio.nombre}
+              </p>
+              <p className="text-right font-normal">
+                ${servicio.costo} MXN
+              </p>
+            </div>
+          ))}
+        </div>
+      }
+    />
+  );
+};
+
+const RefaccionesSummary = ({
+  refacciones,
+}: {
+  refacciones: Refaccion[];
+}) => {
+  const isSm = useWatchResize({
+    pixeles: 640,
+    metrica: "max",
+  });
+
+  return (
+    <ItemContenido
+      orientation={isSm ? "vertical" : "horizontal"}
+      label="Refacciones"
+      content={
+        <div className="w-full flex flex-col gap-2 items-start justify-start max-w-md">
+          {refacciones.map((refaccion, idx) => (
+            <div
+              key={`${refaccion.nombre}-${idx}`}
+              className="flex flex-row justify-between gap-4 items-start w-full grow"
+            >
+              <p className="text-right font-normal">
+                {refaccion.nombre}
+              </p>
+              <p className="text-right font-normal">
+                ${refaccion.costo} MXN
+              </p>
+            </div>
+          ))}
+        </div>
+      }
+    />
+  );
 };
