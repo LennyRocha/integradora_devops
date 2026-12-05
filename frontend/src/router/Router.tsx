@@ -268,14 +268,8 @@ export default function AppRouter() {
           />
         </Route>
         {/* Internal server error */}
-        <Route
-          path="/500"
-          element={<div>Internal Server Error</div>}
-        />
-        <Route
-          path="/403"
-          element={<div>Acceso denegado</div>}
-        />
+        <Route path="/500" element={<ServerErrorPage />} />
+        <Route path="/403" element={<ForbiddenPage />} />
         {/* Not found */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
