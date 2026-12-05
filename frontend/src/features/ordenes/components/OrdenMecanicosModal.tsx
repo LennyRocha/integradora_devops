@@ -51,28 +51,25 @@ export default function OrdenMecanicosModal({
     onMutate: () => {
       setErrorBack(null);
     },
-    onSuccess: (response) => {
-      client
-        .invalidateQueries({
+    onSuccess: async (response) => {
+      await Promise.all([
+        client.invalidateQueries({
           queryKey: ["ordenes:mecanico"],
-        })
-        .catch(console.error);
-      client
-        .invalidateQueries({
+        }),
+        client.invalidateQueries({
+          queryKey: ["orden"],
+        }),
+        client.invalidateQueries({
           queryKey: ["ordenes"],
-        })
-        .catch(console.error);
-      client
-        .invalidateQueries({
-          queryKey: ["ordenes"],
-          exact: true,
-        })
-        .then(() => {
-          close();
-          toast.success(`!${response.data.message}!`);
-          reset();
-        })
-        .catch(console.error);
+        }),
+        client.invalidateQueries({
+          queryKey: ["mecanicos"],
+        }),
+      ]);
+
+      close();
+      reset();
+      toast.success(`!${response.data.message}!`);
     },
     onError: (error: FallaRed) => {
       if (error instanceof RespuestaInvalida) {
@@ -84,6 +81,14 @@ export default function OrdenMecanicosModal({
       );
     },
   });
+
+  React.useEffect(() => {
+    if (open) {
+      reset({
+        mecanicos: list,
+      });
+    }
+  }, [list, open, reset]);
 
   const onSubmit = (data: OrdenMecanicosForm) => {
     clearErrors();
@@ -136,12 +141,17 @@ export default function OrdenMecanicosModal({
                 label="Mecánicos"
                 placeholder="Selecciona uno o más mecánicos"
                 required
-                options={mecanicosQuery.data.map(
-                  (mecanico: Mecanico) => ({
+                options={mecanicosQuery.data
+                  .filter(
+                    (mecanico: Mecanico) =>
+                      !selectedMecanicos.includes(
+                        mecanico._id,
+                      ),
+                  )
+                  .map((mecanico: Mecanico) => ({
                     value: mecanico._id,
                     label: `${mecanico.nombre} ${mecanico.apellidoP}`,
-                  }),
-                )}
+                  }))}
                 onChange={(value) => {
                   if (selectedMecanicos.length < 6) {
                     const newList = Array.isArray(value)
@@ -175,11 +185,19 @@ export default function OrdenMecanicosModal({
                   <Chip
                     key={mecanico._id}
                     onDelete={() => {
+                      if (selectedMecanicos.length === 1) {
+                        return toast.error(
+                          "Debe haber al menos un mecánico asignado",
+                        );
+                      }
                       setValue(
                         "mecanicos",
                         selectedMecanicos.filter(
                           (id) => id !== mecanico._id,
                         ),
+                        {
+                          shouldDirty: true,
+                        },
                       );
                     }}
                     icon="user"

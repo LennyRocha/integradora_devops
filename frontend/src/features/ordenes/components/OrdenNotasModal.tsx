@@ -82,6 +82,14 @@ export default function OrdenNotasModal({
     },
   });
 
+  React.useEffect(() => {
+    if (open) {
+      reset({
+        notas: list,
+      });
+    }
+  }, [list, open, reset]);
+
   const onSubmit = (data: OrdenNotasForm) => {
     clearErrors();
     mutation.mutate(data);
@@ -102,9 +110,13 @@ export default function OrdenNotasModal({
         .then((res) => res.data.data),
   });
 
-  const [currentNota, setCurrentNota] = React.useState(
-    list[0],
-  );
+  const [currentNota, setCurrentNota] = React.useState("");
+
+  React.useEffect(() => {
+    return () => {
+      setCurrentNota("");
+    };
+  }, []);
 
   return (
     <Modal
