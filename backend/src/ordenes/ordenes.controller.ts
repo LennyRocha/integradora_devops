@@ -134,7 +134,7 @@ export class OrdenesController {
     return this.service.addPhotos(id, payload, user, ip, files);
   }
 
-  @HasRol(['administrador', 'recepcionista'])
+  @HasRol(['todos'])
   @ApiBearerAuth()
   @ApiOperation({
     summary: 'Cambiar estado de una orden de servicio según su progreso',
