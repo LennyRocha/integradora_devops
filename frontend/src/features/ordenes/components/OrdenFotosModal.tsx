@@ -219,15 +219,15 @@ export default function OrdenFotosModal({
             Administra el expediente fotográfico de esta
             orden.
           </p>
-          <p className="mt-2 text-xs font-medium text-surface-400">
-            {fotos.length + files.length} de {MAX_FOTOS}{" "}
-            fotografías
-            {remainingSlots === 0 && " · Límite alcanzado"}
-          </p>
         </div>
       </Modal.Header>
 
       <Modal.Body>
+        <p className="mt-2 text-xs font-medium text-surface-400">
+          {fotos.length + files.length} de {MAX_FOTOS}{" "}
+          fotografías
+          {remainingSlots === 0 && " · Límite alcanzado"}
+        </p>
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-3">
             <h4 className="font-semibold">
@@ -248,7 +248,7 @@ export default function OrdenFotosModal({
                   <img
                     src={foto.imagen.url}
                     alt={`Fotografía de ${foto.tipo}`}
-                    className="aspect-[4/3] w-full object-cover"
+                    className="aspect-4/3 w-full object-cover"
                   />
                   <div className="flex items-center justify-between gap-2 p-2">
                     <div className="min-w-0">
@@ -396,7 +396,7 @@ export default function OrdenFotosModal({
                     <img
                       src={previews[index]}
                       alt={`Vista previa de ${file.name}`}
-                      className="aspect-[4/3] w-full object-cover"
+                      className="aspect-4/3 w-full object-cover"
                     />
                     <button
                       type="button"
@@ -445,6 +445,7 @@ export default function OrdenFotosModal({
         </Button>
         <Button
           onClick={handleUpload}
+          variant="tertiary"
           disabled={files.length === 0 || isBusy}
           isWaiting={uploadMutation.isPending}
         >

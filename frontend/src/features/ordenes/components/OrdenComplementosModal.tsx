@@ -25,6 +25,7 @@ import LoadingWrapper from "../../../ui/LoadingWrapper";
 import Modal from "../../../ui/Modal";
 import type { Refaccion } from "../../refacciones/types/Refaccion";
 import type { ServicioType } from "../../servicios/types/Servicio";
+import MandatoryFieldsSpan from "../../../ui/MandatoryFieldsSpan";
 
 type Props = ModalProps & {
   serviciosActuales: Array<ServicioType>;
@@ -224,9 +225,10 @@ export default function OrdenComplementosModal({
           </p>
         </div>
       </Modal.Header>
+
       <Modal.Body>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <section className="min-w-0 space-y-3">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <section className="min-w-0 space-y-2">
             <div className="flex items-center gap-2">
               <Wrench
                 size={18}
@@ -257,7 +259,7 @@ export default function OrdenComplementosModal({
                 !serviciosQuery.data
               }
             >
-              <div className="max-h-72 space-y-2 overflow-y-auto pr-1">
+              <div className="max-h-72 space-y-2 overflow-y-auto w-full">
                 {filteredServices.map((servicio) => {
                   const selected = selectedServices.some(
                     (s) => s._id === servicio._id,
@@ -332,7 +334,7 @@ export default function OrdenComplementosModal({
             )}
           </section>
 
-          <section className="min-w-0 space-y-3">
+          <section className="min-w-0 space-y-2">
             <div className="flex items-center gap-2">
               <Package
                 size={18}
@@ -343,13 +345,14 @@ export default function OrdenComplementosModal({
                 {refacciones.length}/20 agregadas
               </span>
             </div>
-            <div className="space-y-3 rounded-lg border border-surface-700 bg-background-950 p-3">
+            <div className="space-y-2 rounded-lg border border-surface-700 bg-background-950 p-4">
               <MediumInput
                 label="Nombre"
                 placeholder="Ej. Filtro de aceite"
                 value={draft.nombre}
                 maxLength={50}
                 fullWidth
+                required
                 onChange={(event) =>
                   setDraft((current) => ({
                     ...current,
@@ -363,6 +366,7 @@ export default function OrdenComplementosModal({
                 value={draft.descripcion}
                 maxLength={75}
                 fullWidth
+                required
                 onChange={(event) =>
                   setDraft((current) => ({
                     ...current,
@@ -370,7 +374,7 @@ export default function OrdenComplementosModal({
                   }))
                 }
               />
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2">
                 <MediumInput
                   label="Costo unitario"
                   placeholder="0.00"
@@ -385,6 +389,7 @@ export default function OrdenComplementosModal({
                     }))
                   }
                   fullWidth
+                  required
                 />
                 <MediumInput
                   label="Cantidad"
@@ -399,10 +404,13 @@ export default function OrdenComplementosModal({
                     }))
                   }
                   fullWidth
+                  required
                 />
               </div>
+              <MandatoryFieldsSpan />
               <Button
                 fullWidth
+                variant="cta"
                 onClick={addRefaccion}
                 disabled={refacciones.length >= 20}
               >
@@ -450,14 +458,15 @@ export default function OrdenComplementosModal({
               ))}
               {refacciones.length === 0 && (
                 <p className="rounded-lg border border-dashed border-surface-700 p-5 text-center text-sm text-surface-400">
-                  Agrega al menos una refacción.
+                  Las refacciones que agregues aparecerán
+                  aquí.
                 </p>
               )}
             </div>
           </section>
         </div>
 
-        <div className="mt-6 rounded-lg border border-surface-700 bg-background-950 p-4">
+        <div className="mt-4 rounded-lg border border-surface-700 bg-background-950 p-4">
           <div className="flex justify-between text-sm text-surface-300">
             <span>Servicios</span>
             <span className="tabular-nums">
@@ -487,9 +496,9 @@ export default function OrdenComplementosModal({
         )}
         {(!selectedServices.length ||
           !refacciones.length) && (
-          <p className="mt-3 text-xs text-surface-400">
-            El backend requiere al menos un servicio y una
-            refacción para guardar los complementos.
+          <p className="mt-3 text-xs text-primary-600">
+            Agrega al menos un servicio para poder guardar
+            los complementos de la orden.
           </p>
         )}
       </Modal.Body>
