@@ -29,6 +29,7 @@ import useGoBack from "../hooks/useGoBack";
 import formatDate from "../utils/formatDate";
 import type { ServicioType } from "../features/servicios/types/Servicio";
 import type { Refaccion } from "../features/refacciones/types/Refaccion";
+import type { Mecanico } from "../features/users/types/Mecanico";
 
 export default function OrdenDetailsPage({
   bread,
@@ -71,11 +72,6 @@ export default function OrdenDetailsPage({
     (v) => v._id === data?.data?.vehiculo,
   );
 
-  const isSm = useWatchResize({
-    pixeles: 640,
-    metrica: "max",
-  });
-
   const notasDelay =
     data?.data?.fotosExpediente &&
     data?.data?.fotosExpediente.length > 0
@@ -95,7 +91,7 @@ export default function OrdenDetailsPage({
       loading={isLoading && !data && isFetching}
     >
       <article
-        className="flex flex-col gap-6 p-4"
+        className={`flex flex-col gap-6 p-4 ${user?.rol === "recepcionista" && "mb-8"}`}
         aria-label="Panel de dashboard de administración del taller"
       >
         <SectionHeader
@@ -237,33 +233,8 @@ export default function OrdenDetailsPage({
             />
             <div className="h-1" />
             {data?.data?.servicios.length === 0 ? (
-              <ItemContenido
-                orientation={
-                  isSm ? "vertical" : "horizontal"
-                }
-                label="Asignado a"
-                content={
-                  <div className="max-w-75 w-full flex flex-col gap-2 items-start justify-start">
-                    {data?.data?.mecanicosAsignados
-                      .length ? (
-                      data?.data?.mecanicosAsignados.map(
-                        (mecanico) => (
-                          <MecanicoItem
-                            key={mecanico._id}
-                            mecanico={mecanico}
-                            isCurrentUser={
-                              user?.id === mecanico._id
-                            }
-                          />
-                        ),
-                      )
-                    ) : (
-                      <span className=" font-light text-left">
-                        No hay mecánicos asignados
-                      </span>
-                    )}
-                  </div>
-                }
+              <MecanicosSummary
+                mecanicos={data?.data?.mecanicosAsignados}
               />
             ) : (
               <>
@@ -449,7 +420,7 @@ const RefaccionesSummary = ({
     metrica: "max",
   });
 
-  if(refacciones.length === 0) return null;
+  if (refacciones.length === 0) return null;
 
   return (
     <ItemContenido
@@ -470,6 +441,45 @@ const RefaccionesSummary = ({
               </p>
             </div>
           ))}
+        </div>
+      }
+    />
+  );
+};
+
+const MecanicosSummary = ({
+  mecanicos,
+}: {
+  mecanicos: Mecanico[];
+}) => {
+  const isSm = useWatchResize({
+    pixeles: 640,
+    metrica: "max",
+  });
+
+  const { user } = useAuth();
+
+  if (mecanicos.length === 0) return null;
+
+  return (
+    <ItemContenido
+      orientation={isSm ? "vertical" : "horizontal"}
+      label="Asignado a"
+      content={
+        <div className="max-w-75 w-full flex flex-col gap-2 items-start justify-start">
+          {mecanicos.length ? (
+            mecanicos.map((mecanico) => (
+              <MecanicoItem
+                key={mecanico._id}
+                mecanico={mecanico}
+                isCurrentUser={user?.id === mecanico._id}
+              />
+            ))
+          ) : (
+            <span className=" font-light text-left">
+              No hay mecánicos asignados
+            </span>
+          )}
         </div>
       }
     />
