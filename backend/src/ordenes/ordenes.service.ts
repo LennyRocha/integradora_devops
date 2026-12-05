@@ -493,11 +493,13 @@ export class OrdenesService {
         (acc, servicio) => acc + Number(servicio.costo.toString()),
         0,
       );
-      const totalRefacciones = payload.refacciones.reduce(
-        (acc, refaccion) =>
-          acc + Number(refaccion.costo.toString()) * refaccion.cantidad,
-        0,
-      );
+      const totalRefacciones = payload.refacciones
+        ? payload.refacciones.reduce(
+            (acc, refaccion) =>
+              acc + Number(refaccion.costo.toString()) * refaccion.cantidad,
+            0,
+          )
+        : 0;
 
       this.logger.info(
         { subtotal, totalServicios, totalRefacciones },
@@ -703,7 +705,7 @@ export class OrdenesService {
             {
               folder: 'ordenes',
             },
-            `orden_${existing.numOrden}_#${index + 1}`,
+            `orden_${existing.numOrden}_${index + 1}`,
           );
         }),
       );

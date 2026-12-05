@@ -1,6 +1,9 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 import React from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { ImagePlus, Trash2, X, Images } from "lucide-react";
 import { useDropzone } from "react-dropzone";
 import toast from "react-hot-toast";
@@ -8,7 +11,10 @@ import type { ModalProps } from "../../../types/ModalProps";
 import type { FotoExpediente } from "../types/FotoExpediente";
 import FotoTipo from "../types/FotoTipo";
 import apiProtected from "../../../api/ApiProtected";
-import { RespuestaInvalida, type FallaRed } from "../../../errors/FallaRed";
+import {
+  RespuestaInvalida,
+  type FallaRed,
+} from "../../../errors/FallaRed";
 import Button from "../../../ui/Button";
 import Modal from "../../../ui/Modal";
 
@@ -27,7 +33,8 @@ const tiposFoto: { value: FotoTipo; label: string }[] = [
 ];
 
 const formatFileSize = (bytes: number) => {
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+  if (bytes < 1024 * 1024)
+    return `${(bytes / 1024).toFixed(0)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 };
 
@@ -39,16 +46,29 @@ export default function OrdenFotosModal({
 }: Readonly<Props>) {
   const client = useQueryClient();
   const [files, setFiles] = React.useState<File[]>([]);
-  const [tipo, setTipo] = React.useState<FotoTipo>(FotoTipo.RECEPCION);
-  const [previews, setPreviews] = React.useState<string[]>([]);
-  const [errorBack, setErrorBack] = React.useState<RespuestaInvalida | null>(null);
+  const [tipo, setTipo] = React.useState<FotoTipo>(
+    FotoTipo.RECEPCION,
+  );
+  const [previews, setPreviews] = React.useState<string[]>(
+    [],
+  );
+  const [errorBack, setErrorBack] =
+    React.useState<RespuestaInvalida | null>(null);
 
   const fotos = list ?? [];
-  const remainingSlots = Math.max(0, MAX_FOTOS - fotos.length);
-  const availableSlots = Math.max(0, remainingSlots - files.length);
+  const remainingSlots = Math.max(
+    0,
+    MAX_FOTOS - fotos.length,
+  );
+  const availableSlots = Math.max(
+    0,
+    remainingSlots - files.length,
+  );
 
   React.useEffect(() => {
-    const urls = files.map((file) => URL.createObjectURL(file));
+    const urls = files.map((file) =>
+      URL.createObjectURL(file),
+    );
     setPreviews(urls);
 
     return () => {
@@ -68,36 +88,68 @@ export default function OrdenFotosModal({
       apiProtected.patch(`/ordenes/fotos/${id}`, formData),
     onMutate: () => setErrorBack(null),
     onSuccess: async (response) => {
-      await client.invalidateQueries({ queryKey: ["ordenes"] });
-      toast.success(response.data.message ?? "Fotos agregadas correctamente.");
+      await client.invalidateQueries({
+        queryKey: ["ordenes"],
+      });
+      await client.invalidateQueries({
+        queryKey: ["orden"],
+      });
+      await client.invalidateQueries({
+        queryKey: ["ordenes:mecanico"],
+      });
+      toast.success(
+        response.data.message ??
+          "Fotos agregadas correctamente.",
+      );
       setFiles([]);
       close();
     },
     onError: (error: FallaRed) => {
-      if (error instanceof RespuestaInvalida) setErrorBack(error);
-      toast.error(error.message ?? "No fue posible subir las fotografías.");
+      if (error instanceof RespuestaInvalida)
+        setErrorBack(error);
+      toast.error(
+        error.message ??
+          "No fue posible subir las fotografías.",
+      );
     },
   });
 
   const deleteMutation = useMutation({
     mutationFn: (index: number) =>
-      apiProtected.delete(`/ordenes/foto/${id}`, { data: { index } }),
+      apiProtected.delete(`/ordenes/foto/${id}`, {
+        data: { index },
+      }),
     onMutate: () => setErrorBack(null),
     onSuccess: async (response) => {
-      await client.invalidateQueries({ queryKey: ["ordenes"] });
-      toast.success(response.data.message ?? "Fotografía eliminada correctamente.");
+      await client.invalidateQueries({
+        queryKey: ["ordenes"],
+      });
+      toast.success(
+        response.data.message ??
+          "Fotografía eliminada correctamente.",
+      );
     },
     onError: (error: FallaRed) => {
-      if (error instanceof RespuestaInvalida) setErrorBack(error);
-      toast.error(error.message ?? "No fue posible eliminar la fotografía.");
+      if (error instanceof RespuestaInvalida)
+        setErrorBack(error);
+      toast.error(
+        error.message ??
+          "No fue posible eliminar la fotografía.",
+      );
     },
   });
 
-  const isBusy = uploadMutation.isPending || deleteMutation.isPending;
+  const isBusy =
+    uploadMutation.isPending || deleteMutation.isPending;
 
   const onDrop = (acceptedFiles: File[]) => {
     if (acceptedFiles.length === 0) return;
-    setFiles((current) => [...current, ...acceptedFiles].slice(0, remainingSlots));
+    setFiles((current) =>
+      [...current, ...acceptedFiles].slice(
+        0,
+        remainingSlots,
+      ),
+    );
     setErrorBack(null);
   };
 
@@ -107,23 +159,29 @@ export default function OrdenFotosModal({
     );
   };
 
-  const { getRootProps, getInputProps, isDragActive, open: openFilePicker } =
-    useDropzone({
-      onDrop,
-      onDropRejected,
-      accept: {
-        "image/jpeg": [".jpg", ".jpeg"],
-        "image/png": [".png"],
-        "image/gif": [".gif"],
-      },
-      maxSize: MAX_FILE_SIZE,
-      maxFiles: availableSlots,
-      multiple: true,
-      disabled: !open || availableSlots === 0 || isBusy,
-    });
+  const {
+    getRootProps,
+    getInputProps,
+    isDragActive,
+    open: openFilePicker,
+  } = useDropzone({
+    onDrop,
+    onDropRejected,
+    accept: {
+      "image/jpeg": [".jpg", ".jpeg"],
+      "image/png": [".png"],
+      "image/gif": [".gif"],
+    },
+    maxSize: MAX_FILE_SIZE,
+    maxFiles: availableSlots,
+    multiple: true,
+    disabled: !open || availableSlots === 0 || isBusy,
+  });
 
   const removePendingFile = (index: number) => {
-    setFiles((current) => current.filter((_, fileIndex) => fileIndex !== index));
+    setFiles((current) =>
+      current.filter((_, fileIndex) => fileIndex !== index),
+    );
   };
 
   const handleCancel = () => {
@@ -154,12 +212,16 @@ export default function OrdenFotosModal({
     >
       <Modal.Header>
         <div>
-          <h3 className="text-lg font-semibold">Fotografías de la orden</h3>
+          <h3 className="text-lg font-semibold">
+            Fotografías de la orden
+          </h3>
           <p className="mt-1 text-sm text-surface-400">
-            Administra el expediente fotográfico de esta orden.
+            Administra el expediente fotográfico de esta
+            orden.
           </p>
           <p className="mt-2 text-xs font-medium text-surface-400">
-            {fotos.length + files.length} de {MAX_FOTOS} fotografías
+            {fotos.length + files.length} de {MAX_FOTOS}{" "}
+            fotografías
             {remainingSlots === 0 && " · Límite alcanzado"}
           </p>
         </div>
@@ -168,8 +230,12 @@ export default function OrdenFotosModal({
       <Modal.Body>
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-3">
-            <h4 className="font-semibold">Fotos registradas</h4>
-            <span className="text-xs text-surface-400">{fotos.length}/{MAX_FOTOS}</span>
+            <h4 className="font-semibold">
+              Fotos registradas
+            </h4>
+            <span className="text-xs text-surface-400">
+              {fotos.length}/{MAX_FOTOS}
+            </span>
           </div>
 
           {fotos.length > 0 ? (
@@ -187,15 +253,22 @@ export default function OrdenFotosModal({
                   <div className="flex items-center justify-between gap-2 p-2">
                     <div className="min-w-0">
                       <p className="truncate text-xs font-semibold">
-                        {tiposFoto.find((item) => item.value === foto.tipo)?.label ?? foto.tipo}
+                        {tiposFoto.find(
+                          (item) =>
+                            item.value === foto.tipo,
+                        )?.label ?? foto.tipo}
                       </p>
                       <p className="text-[11px] text-surface-400">
-                        {new Date(foto.fecha).toLocaleDateString("es-MX")}
+                        {new Date(
+                          foto.fecha,
+                        ).toLocaleDateString("es-MX")}
                       </p>
                     </div>
                     <button
                       type="button"
-                      onClick={() => deleteMutation.mutate(index)}
+                      onClick={() =>
+                        deleteMutation.mutate(index)
+                      }
                       disabled={isBusy}
                       aria-label={`Eliminar fotografía ${index + 1}`}
                       title="Eliminar fotografía"
@@ -209,8 +282,13 @@ export default function OrdenFotosModal({
             </div>
           ) : (
             <div className="rounded-lg border border-dashed border-surface-700 p-6 text-center">
-              <Images size={28} className="mx-auto text-surface-500" />
-              <p className="mt-2 text-sm text-surface-300">Esta orden todavía no tiene fotografías.</p>
+              <Images
+                size={28}
+                className="mx-auto text-surface-500"
+              />
+              <p className="mt-2 text-sm text-surface-300">
+                Esta orden todavía no tiene fotografías.
+              </p>
             </div>
           )}
         </section>
@@ -219,28 +297,38 @@ export default function OrdenFotosModal({
 
         <section className="space-y-3">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-            <h4 className="font-semibold">Agregar fotografías</h4>
+            <h4 className="font-semibold">
+              Agregar fotografías
+            </h4>
             <span className="text-xs text-surface-400">
               JPG, PNG o GIF · Máximo 5 MB por archivo
             </span>
           </div>
 
-          <label htmlFor="foto-tipo" className="block text-sm font-medium text-surface-300">
+          <label
+            htmlFor="foto-tipo"
+            className="block text-sm font-medium text-surface-300"
+          >
             Tipo de fotografía
           </label>
           <select
             id="foto-tipo"
             value={tipo}
-            onChange={(event) => setTipo(event.target.value as FotoTipo)}
+            onChange={(event) =>
+              setTipo(event.target.value as FotoTipo)
+            }
             disabled={isBusy}
             className="w-full rounded-md border border-surface-700 bg-background-950 px-3 py-2.5 text-sm text-surface-100 outline-none focus:border-primary-500 disabled:opacity-60"
           >
             {tiposFoto.map((item) => (
-              <option key={item.value} value={item.value}>{item.label}</option>
+              <option key={item.value} value={item.value}>
+                {item.label}
+              </option>
             ))}
           </select>
           <p className="text-xs text-surface-400">
-            El tipo seleccionado se aplicará a todas las fotografías de esta carga.
+            El tipo seleccionado se aplicará a todas las
+            fotografías de esta carga.
           </p>
 
           {availableSlots > 0 ? (
@@ -253,9 +341,18 @@ export default function OrdenFotosModal({
               }`}
             >
               <input {...getInputProps()} />
-              <ImagePlus size={30} className={isDragActive ? "text-primary-400" : "text-surface-400"} />
+              <ImagePlus
+                size={30}
+                className={
+                  isDragActive
+                    ? "text-primary-400"
+                    : "text-surface-400"
+                }
+              />
               <p className="mt-2 text-sm font-medium">
-                {isDragActive ? "Suelta las imágenes aquí" : "Arrastra tus imágenes aquí"}
+                {isDragActive
+                  ? "Suelta las imágenes aquí"
+                  : "Arrastra tus imágenes aquí"}
               </p>
               <p className="mt-1 text-xs text-surface-400">
                 o selecciona archivos desde tu dispositivo
@@ -275,15 +372,20 @@ export default function OrdenFotosModal({
             </div>
           ) : (
             <p className="rounded-lg border border-dashed border-surface-700 p-4 text-center text-sm text-surface-400">
-              Ya se alcanzó el máximo de {MAX_FOTOS} fotografías para esta orden.
+              Ya se alcanzó el máximo de {MAX_FOTOS}{" "}
+              fotografías para esta orden.
             </p>
           )}
 
           {files.length > 0 && (
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <h5 className="text-sm font-semibold">Nuevas fotografías</h5>
-                <span className="text-xs text-surface-400">{files.length} seleccionada(s)</span>
+                <h5 className="text-sm font-semibold">
+                  Nuevas fotografías
+                </h5>
+                <span className="text-xs text-surface-400">
+                  {files.length} seleccionada(s)
+                </span>
               </div>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {files.map((file, index) => (
@@ -298,7 +400,9 @@ export default function OrdenFotosModal({
                     />
                     <button
                       type="button"
-                      onClick={() => removePendingFile(index)}
+                      onClick={() =>
+                        removePendingFile(index)
+                      }
                       disabled={isBusy}
                       aria-label={`Quitar ${file.name}`}
                       title="Quitar imagen"
@@ -307,8 +411,12 @@ export default function OrdenFotosModal({
                       <X size={15} />
                     </button>
                     <div className="p-2">
-                      <p className="truncate text-xs font-medium">{file.name}</p>
-                      <p className="text-[11px] text-surface-400">{formatFileSize(file.size)}</p>
+                      <p className="truncate text-xs font-medium">
+                        {file.name}
+                      </p>
+                      <p className="text-[11px] text-surface-400">
+                        {formatFileSize(file.size)}
+                      </p>
                     </div>
                   </article>
                 ))}
@@ -318,14 +426,21 @@ export default function OrdenFotosModal({
         </section>
 
         {errorBack && (
-          <p role="alert" className="mt-4 text-sm text-primary-400">
+          <p
+            role="alert"
+            className="mt-4 text-sm text-primary-400"
+          >
             {errorBack.message}
           </p>
         )}
       </Modal.Body>
 
       <Modal.Footer>
-        <Button onClick={handleCancel} variant="tertiary" disabled={isBusy}>
+        <Button
+          onClick={handleCancel}
+          variant="tertiary"
+          disabled={isBusy}
+        >
           Cancelar
         </Button>
         <Button
@@ -333,7 +448,10 @@ export default function OrdenFotosModal({
           disabled={files.length === 0 || isBusy}
           isWaiting={uploadMutation.isPending}
         >
-          Subir {files.length > 0 ? `${files.length} fotografía(s)` : "fotografías"}
+          Subir{" "}
+          {files.length > 0
+            ? `${files.length} fotografía(s)`
+            : "fotografías"}
         </Button>
       </Modal.Footer>
     </Modal>

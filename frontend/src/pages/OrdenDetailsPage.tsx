@@ -449,6 +449,8 @@ const RefaccionesSummary = ({
     metrica: "max",
   });
 
+  if(refacciones.length === 0) return null;
+
   return (
     <ItemContenido
       orientation={isSm ? "vertical" : "horizontal"}

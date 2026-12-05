@@ -36,19 +36,14 @@ export class AsignarComplementosDto {
   servicios!: ServicioPayload[];
 
   @ApiProperty({ type: [CreateRefactionDto] })
-  @IsNotEmpty({
-    message: 'Las refacciones son obligatorios',
-  })
+  @IsOptional()
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => CreateRefactionDto)
-  @MinArraySize(1, {
-    message: 'Debe proporcionar al menos una refacción',
-  })
   @MaxArraySize(20, {
     message: 'No puede proporcionar más de 20 refacciones',
   })
-  refacciones!: CreateRefactionDto[];
+  refacciones?: CreateRefactionDto[];
 
   @ApiPropertyOptional({ example: ['Nota 1', 'Nota 2'] })
   @IsOptional()

@@ -204,8 +204,7 @@ export default function OrdenComplementosModal({
     close();
   };
 
-  const canSave =
-    selectedServices.length > 0 && refacciones.length > 0;
+  const canSave = selectedServices.length > 0;
 
   return (
     <Modal
@@ -499,6 +498,7 @@ export default function OrdenComplementosModal({
           Cancelar
         </Button>
         <Button
+          variant="tertiary"
           onClick={() => mutation.mutate()}
           disabled={
             !canSave ||
@@ -509,7 +509,7 @@ export default function OrdenComplementosModal({
           }
           isWaiting={mutation.isPending}
         >
-          Guardar complementos
+          Guardar
         </Button>
       </Modal.Footer>
     </Modal>
