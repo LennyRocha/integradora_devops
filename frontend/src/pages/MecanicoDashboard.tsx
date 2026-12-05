@@ -151,7 +151,7 @@ export default function MecanicoDashboard() {
             subtitle="Parece que no tienes órdenes asignadas actualmente. Por favor, espera a que se te asignen nuevas órdenes."
           />
         ) : (
-          <AnimatedSection className="flex-1 flex flex-col gap-2 items-center justify-start w-full">
+          <AnimatedSection className="flex-1 flex flex-col gap-4 items-center justify-start w-full">
             <div
               className={`flex flex-col-reverse min-md:flex-row gap-2 w-full justify-between items-center`}
             >
