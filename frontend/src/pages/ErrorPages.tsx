@@ -11,18 +11,17 @@ import {
   Wrench,
 } from "lucide-react";
 import Button from "../ui/Button";
+import React from "react";
 
 function ErrorBackdrop() {
   return (
-    <>
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-36 -top-36 h-96 w-96 rounded-full border border-surface-800/70" />
-        <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full border border-surface-800/60" />
-        <div className="absolute -bottom-48 -right-32 h-[34rem] w-[34rem] rounded-full border border-surface-800/70" />
-        <div className="absolute -bottom-24 -right-8 h-80 w-80 rounded-full border border-surface-800/60" />
-        <div className="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(rgba(148,163,184,0.16)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.16)_1px,transparent_1px)] [background-size:52px_52px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]" />
-      </div>
-    </>
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div className="absolute -left-36 -top-36 h-96 w-96 rounded-full border border-surface-800/70" />
+      <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full border border-surface-800/60" />
+      <div className="absolute -bottom-48 -right-32 h-136 w-136 rounded-full border border-surface-800/70" />
+      <div className="absolute -bottom-24 -right-8 h-80 w-80 rounded-full border border-surface-800/60" />
+      <div className="absolute inset-0 opacity-[0.12] bg-[linear-gradient(rgba(148,163,184,0.16)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.16)_1px,transparent_1px)] bg-size-[52px_52px] mask-[radial-gradient(ellipse_at_center,black,transparent_78%)]" />
+    </div>
   );
 }
 
@@ -34,7 +33,7 @@ function ErrorLayout({
   accent,
   children,
   visual,
-}: {
+}: Readonly<{
   code: string;
   eyebrow: string;
   title: string;
@@ -42,7 +41,7 @@ function ErrorLayout({
   accent: string;
   children?: ReactNode;
   visual: ReactNode;
-}) {
+}>) {
   return (
     <main className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-background-950 px-5 py-12 text-left text-surface-200">
       <ErrorBackdrop />
@@ -65,27 +64,35 @@ function ErrorLayout({
           </p>
           {children}
           <div className="mt-10 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-surface-600">
-            <CircleDot size={13} className="text-primary-500" />
+            <CircleDot
+              size={13}
+              className="text-primary-500"
+            />
             <span>Sistema de gestión del taller</span>
           </div>
         </section>
 
-        <section className="relative order-1 flex min-h-[260px] items-center justify-center md:order-2 md:min-h-[420px]">
-          <div className={`absolute inset-5 rounded-full blur-3xl ${accent}`} />
-          <div className="relative flex aspect-square w-full max-w-[390px] items-center justify-center rounded-full border border-surface-800/80 bg-background-900/80 shadow-[0_30px_100px_rgba(0,0,0,0.45)]">
+        <section className="relative order-1 flex min-h-65 items-center justify-center md:order-2 md:min-h-105">
+          <div
+            className={`absolute inset-5 rounded-full blur-3xl ${accent}`}
+          />
+          <div className="relative flex aspect-square w-full max-w-97.5 items-center justify-center rounded-full border border-surface-800/80 bg-background-900/80 shadow-[0_30px_100px_rgba(0,0,0,0.45)]">
             <div className="absolute inset-5 rounded-full border border-dashed border-surface-700/80" />
             <div className="absolute inset-12 rounded-full border border-surface-800" />
-            <div className="absolute left-1/2 top-0 h-8 w-px -translate-x-1/2 bg-gradient-to-b from-primary-500/80 to-transparent" />
-            <div className="absolute bottom-0 left-1/2 h-8 w-px -translate-x-1/2 bg-gradient-to-t from-primary-500/50 to-transparent" />
-            <div className="absolute left-0 top-1/2 h-px w-8 -translate-y-1/2 bg-gradient-to-r from-primary-500/50 to-transparent" />
-            <div className="absolute right-0 top-1/2 h-px w-8 -translate-y-1/2 bg-gradient-to-l from-primary-500/50 to-transparent" />
+            <div className="absolute left-1/2 top-0 h-8 w-px -translate-x-1/2 bg-linear-to-b from-primary-500/80 to-transparent" />
+            <div className="absolute bottom-0 left-1/2 h-8 w-px -translate-x-1/2 bg-linear-to-t from-primary-500/50 to-transparent" />
+            <div className="absolute left-0 top-1/2 h-px w-8 -translate-y-1/2 bg-linear-to-r from-primary-500/50 to-transparent" />
+            <div className="absolute right-0 top-1/2 h-px w-8 -translate-y-1/2 bg-linear-to-l from-primary-500/50 to-transparent" />
             <div className="relative z-10 flex flex-col items-center">
               {visual}
               <span className="mt-5 font-mono text-sm font-semibold tracking-[0.35em] text-surface-500">
                 ERROR {code}
               </span>
             </div>
-            <Sparkles className="absolute right-[18%] top-[19%] text-primary-400/70" size={18} />
+            <Sparkles
+              className="absolute right-[18%] top-[19%] text-primary-400/70"
+              size={18}
+            />
             <span className="absolute bottom-[22%] left-[17%] h-2 w-2 rounded-full bg-primary-500 shadow-[0_0_18px_rgba(247,60,70,0.9)]" />
           </div>
         </section>
@@ -96,6 +103,10 @@ function ErrorLayout({
 
 export function ForbiddenPage() {
   const navigate = useNavigate();
+
+  React.useEffect(() => {
+    document.title = "Error 403 - El Chino · Mecánica";
+  }, []);
 
   return (
     <ErrorLayout
@@ -126,6 +137,9 @@ export function ForbiddenPage() {
 }
 
 export function NotFoundPage() {
+  React.useEffect(() => {
+    document.title = "Error 404 - El Chino · Mecánica";
+  }, []);
   return (
     <ErrorLayout
       code="404"
@@ -153,6 +167,9 @@ export function NotFoundPage() {
 }
 
 export function ServerErrorPage() {
+  React.useEffect(() => {
+    document.title = "Error 500 - El Chino · Mecánica";
+  }, []);
   return (
     <ErrorLayout
       code="500"
