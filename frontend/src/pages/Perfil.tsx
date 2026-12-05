@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import SectionHeader from "../ui/SectionHeader";
 import React from "react";
 import { useAuth } from "../context/AuthProvider";
@@ -24,6 +24,7 @@ import Button from "../ui/Button";
 import ProfilePhotoField from "../features/users/ui/ProfilePhotoField";
 import UpdatePasswordSection from "../features/users/components/UpdatePasswordSection";
 import AnimatedSection from "../ui/AnimatedSection";
+import useGoBack from "../hooks/useGoBack";
 
 export default function Perfil() {
   const isSm = useWatchResize({
@@ -31,12 +32,8 @@ export default function Perfil() {
     metrica: "max",
   });
   const navigate = useNavigate();
-  const location = useLocation();
 
-  const handleGoBack = async () => {
-    const path = location.state?.from || "/";
-    await navigate(path);
-  };
+  const handleGoBack = useGoBack();
 
   const [errorBack, setErrorBack] =
     React.useState<RespuestaInvalida | null>(null);

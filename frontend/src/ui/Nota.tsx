@@ -7,7 +7,7 @@ type Props = {
 const Nota = ({ nota }: Props) => {
   return (
     <div className="flex flex-row gap-1 items-center justify-start w-full">
-      <StickyNote size={24} className="shrink-0" />
+      <StickyNote size={20} className="shrink-0 text-surface-400"/>
       <p className="text-left font-normal">{nota}</p>
     </div>
   );

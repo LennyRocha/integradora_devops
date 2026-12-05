@@ -13,46 +13,39 @@ export const TituloSeccion = ({
 export const ItemDetalle = ({
   label,
   value,
+  orientation = "horizontal",
 }: {
   label: string;
   value: string | number | null | undefined;
+  orientation?: "horizontal" | "vertical";
 }) => (
-  <div className="flex flex-col gap-1 items-start justify-center w-full">
-    <small className="text-surface-400 text-left font-light">
+  <div
+    className={`flex ${orientation === "horizontal" ? "flex-row justify-between gap-4" : "flex-col justify-center gap-1"} items-start w-full`}
+  >
+    <small className="text-surface-400 text-left font-light shrink-0">
       {label}
     </small>
-    <h6 className="text-left font-normal">
+    <p className="text-right font-normal grow">
       {value ?? "N/A"}
-    </h6>
+    </p>
   </div>
 );
 
 export const ItemContenido = ({
   label,
   content,
-  onClick,
-  buttonText = "Ver más",
+  orientation = "horizontal",
 }: {
   label: string;
   content: React.ReactNode;
-  onClick?: () => void;
-  buttonText?: string;
+  orientation?: "horizontal" | "vertical";
 }) => (
-  <div className="flex flex-col gap-1 items-start justify-center w-full">
-    <div className="w-full flex gap-2 items-center justify-between">
-      <small className="text-surface-400 text-left font-light">
-        {label}
-      </small>
-      {onClick && (
-        <CustomLink
-          onClick={onClick}
-          to={""}
-          disabled={false}
-        >
-          {buttonText}
-        </CustomLink>
-      )}
-    </div>
+  <div
+    className={`flex ${orientation === "horizontal" ? "flex-row justify-between gap-4" : "flex-col justify-center gap-1"} items-start w-full`}
+  >
+    <small className="text-surface-400 text-left font-light shrink-0">
+      {label}
+    </small>
     {content}
   </div>
 );
