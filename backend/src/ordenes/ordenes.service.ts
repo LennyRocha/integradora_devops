@@ -579,7 +579,10 @@ export class OrdenesService {
 
       this.handleEstado(payload.estado, existing);
 
-      if (payload.estado === OrdenEstado.ENTREGADO) {
+      if (
+        payload.estado === OrdenEstado.ENTREGADO ||
+        payload.estado === OrdenEstado.CANCELADO
+      ) {
         await this.ordenModel.findByIdAndUpdate(
           id,
           {
