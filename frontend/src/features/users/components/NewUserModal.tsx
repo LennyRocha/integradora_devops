@@ -126,6 +126,10 @@ export default function NewUsuarioModal({
     >
       <Modal.Header>
         <h3>Nuevo usuario</h3>
+        <p className="mt-1 text-sm text-surface-400">
+          Agrega un nuevo usuario. Los campos con * son
+          obligatorios.
+        </p>
       </Modal.Header>
       <Modal.Body>
         <Controller

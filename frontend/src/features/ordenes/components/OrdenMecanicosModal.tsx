@@ -113,6 +113,10 @@ export default function OrdenMecanicosModal({
     >
       <Modal.Header>
         <h3>Asignar mecánicos</h3>
+        <p className="mt-1 text-sm text-surface-400">
+          Asigna mecánicos a la órden. Los campos con * son
+          obligatorios.
+        </p>
       </Modal.Header>
       <Modal.Body>
         <LoadingWrapper

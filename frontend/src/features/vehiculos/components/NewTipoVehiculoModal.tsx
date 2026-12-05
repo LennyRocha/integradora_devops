@@ -102,6 +102,10 @@ export default function NewTipoVehiculoModal({
     >
       <Modal.Header>
         <h3>Nueva categoría</h3>
+        <p className="mt-1 text-sm text-surface-400">
+          Agrega una nueva categoría de vehículo. Los campos
+          con * son obligatorios.
+        </p>
       </Modal.Header>
       <Modal.Body>
         <MediumInput

@@ -117,6 +117,10 @@ export default function ModifyVehiculoModal({
     >
       <Modal.Header>
         <h3>Modificar vehículo</h3>
+        <p className="mt-1 text-sm text-surface-400">
+          Modifica los datos del vehículo. Los campos con *
+          son obligatorios.
+        </p>
       </Modal.Header>
       <Modal.Body>
         <div className="flex flex-row max-sm:flex-col min-sm:gap-4 w-full">

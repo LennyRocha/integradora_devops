@@ -93,6 +93,10 @@ export default function NewServicioModal({
     >
       <Modal.Header>
         <h3>Nuevo servicio</h3>
+        <p className="mt-1 text-sm text-surface-400">
+          Agrega un nuevo servicio. Los campos con * son
+          obligatorios.
+        </p>
       </Modal.Header>
       <Modal.Body>
         <div className="flex flex-row max-sm:flex-col min-sm:gap-4 w-full">

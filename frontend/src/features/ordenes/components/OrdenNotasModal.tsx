@@ -114,6 +114,10 @@ export default function OrdenNotasModal({
     >
       <Modal.Header>
         <h3>Agregar notas</h3>
+        <p className="mt-1 text-sm text-surface-400">
+          Agrega notas a la órden. Los campos con * son
+          obligatorios.
+        </p>
       </Modal.Header>
       <Modal.Body>
         <LoadingWrapper

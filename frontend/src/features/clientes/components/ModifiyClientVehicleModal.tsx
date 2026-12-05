@@ -105,6 +105,10 @@ export default function ModifyClienteVehiculoModal({
     >
       <Modal.Header>
         <h3>Modificar vehículo del cliente</h3>
+        <p className="mt-1 text-sm text-surface-400">
+          Modifica los datos del vehículo del cliente. Los
+          campos con * son obligatorios.
+        </p>
       </Modal.Header>
       <Modal.Body>
         <div className="flex flex-row max-sm:flex-col min-sm:gap-4 w-full">

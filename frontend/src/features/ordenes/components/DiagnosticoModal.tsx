@@ -126,6 +126,10 @@ export default function DiagnosticoModal({
     >
       <Modal.Header>
         <h3>Registrar diagnóstico</h3>
+        <p className="mt-1 text-sm text-surface-400">
+          Registra el diagnóstico del vehículo. Los campos
+          con * son obligatorios.
+        </p>
       </Modal.Header>
       <Modal.Body>
         <CustomTextArea

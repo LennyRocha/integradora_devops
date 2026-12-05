@@ -25,6 +25,9 @@ export default function VehiculosClientModal({
     >
       <Modal.Header>
         <h3>Lista de vehículos</h3>
+        <p className="mt-1 text-sm text-surface-400">
+          Selecciona un vehículo para modificar sus datos.
+        </p>
       </Modal.Header>
       <Modal.Body>
         {vehiculosCliente?.length ? (
@@ -38,7 +41,10 @@ export default function VehiculosClientModal({
                   textComplement={vehiculo.placas}
                   description={vehiculo.detallesReferencia}
                   rightContent={
-                    <Button iconButton onClick={() => setVehicle(vehiculo)}>
+                    <Button
+                      iconButton
+                      onClick={() => setVehicle(vehiculo)}
+                    >
                       <Edit size={18} />
                     </Button>
                   }

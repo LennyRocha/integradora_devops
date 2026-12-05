@@ -99,6 +99,10 @@ export default function ModifyUsuarioModal({
     >
       <Modal.Header>
         <h3>Modificar usuario</h3>
+        <p className="mt-1 text-sm text-surface-400">
+          Modifica los datos del usuario. Los campos con *
+          son obligatorios.
+        </p>
       </Modal.Header>
       <Modal.Body>
         <MediumInput
