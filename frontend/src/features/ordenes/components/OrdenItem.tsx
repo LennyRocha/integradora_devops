@@ -116,7 +116,7 @@ export const OrderCardView = ({
   const ref = React.useRef<HTMLButtonElement>(null);
 
   return (
-    <div className="w-full p-2 border rounded-md border-surface-700 bg-background-900 flex flex-col items-center justify-center gap-1">
+    <div className="w-full p-2 border rounded-md border-surface-700 bg-background-900 flex flex-col items-center justify-center gap-1 cursor-grab">
       <div className="flex gap-2 items-center justify-between w-full">
         <span className="text-md font-semibold text-foreground-500">
           Órden #{orden.orden.numOrden}
