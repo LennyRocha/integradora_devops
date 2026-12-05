@@ -4,8 +4,9 @@ import {
   MaxLength,
   IsOptional,
   IsArray,
-  IsDecimal,
-  Matches,
+  Min,
+  Max,
+  IsNumber,
 } from 'class-validator';
 import { IsUniquePrimitiveArray } from 'src/config/decorators/isUniqueArray.decorator';
 import { MaxArraySize } from 'src/config/decorators/maxArraySize.decorator';
@@ -41,20 +42,19 @@ export class CreateDiagnosticDto {
   })
   observaciones?: string[];
 
-  @ApiPropertyOptional({ example: '150.00' })
+  @ApiPropertyOptional({ example: 150.0 })
   @IsOptional()
-  @IsDecimal(
+  @IsNumber(
+    { maxDecimalPlaces: 2 },
     {
-      decimal_digits: '0,2',
-      locale: 'en-US',
-    },
-    {
-      message:
-        'El cargo adicional debe ser un número decimal con hasta 2 decimales',
+      message: 'El cargo adicional debe ser un número con hasta 2 decimales',
     },
   )
-  @Matches(/^(?!0+(?:\.0{1,2})?$)\d{1,6}(\.\d{1,2})?$/, {
-    message: 'El cargo adicional debe ser mayor a 0 y no superar 999999.99',
+  @Min(0.01, {
+    message: 'El cargo adicional debe ser mayor a 0',
   })
-  cargoAdicional?: string;
+  @Max(999999.99, {
+    message: 'El cargo adicional no puede superar 999999.99',
+  })
+  cargoAdicional?: number;
 }

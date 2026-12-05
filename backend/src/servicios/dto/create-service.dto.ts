@@ -28,7 +28,7 @@ export class CreateServiceDto {
     { maxDecimalPlaces: 2 },
     { message: 'El costo debe ser un número con máximo 2 decimales' },
   )
-  @Min(0, {
+  @Min(0.01, {
     message: 'El costo no puede ser menor a 0',
   })
   @Max(999999.99, {
