@@ -47,6 +47,8 @@ export class OrdenesService {
     private readonly servicioModel: Model<Servicio>,
     @InjectModel(Contador.name)
     private readonly contadorModel: Model<Contador>,
+    @InjectModel(Diagnostico.name)
+    private readonly diagnosticoModel: Model<Diagnostico>,
     @InjectPinoLogger(OrdenesService.name)
     private readonly logger: PinoLogger,
     private readonly fileService: MultimediaService,
@@ -488,6 +490,12 @@ export class OrdenesService {
         throw new NotFoundException('Uno o más servicios no encontrados');
       }
 
+      const diagnostico = await this.diagnosticoModel.findById(id);
+
+      const diagnosticoCargoAdicional = diagnostico
+        ? Number(diagnostico.cargoAdicional.toString())
+        : 0;
+
       const subtotal = existing.subtotal;
       const totalServicios = servicios.reduce(
         (acc, servicio) => acc + Number(servicio.costo.toString()),
@@ -502,7 +510,12 @@ export class OrdenesService {
         : 0;
 
       this.logger.info(
-        { subtotal, totalServicios, totalRefacciones },
+        {
+          subtotal,
+          totalServicios,
+          totalRefacciones,
+          diagnosticoCargoAdicional,
+        },
         'Calculando subtotal de la órden',
       );
 
@@ -513,7 +526,8 @@ export class OrdenesService {
           servicios: payload.servicios,
           updatedBy: user.sub,
           notas: payload.notas ?? existing.notas,
-          subtotal: totalServicios + totalRefacciones,
+          subtotal:
+            totalServicios + totalRefacciones + diagnosticoCargoAdicional,
         },
         { new: true },
       );

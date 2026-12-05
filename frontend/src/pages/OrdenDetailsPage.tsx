@@ -156,7 +156,11 @@ export default function OrdenDetailsPage({
               }
             />
             <ItemDetalle
-              label="Fecha de entrega"
+              label={
+                data?.data?.estado === "cancelado"
+                  ? "Fecha de cancelación"
+                  : "Fecha de entrega"
+              }
               value={formatDate(
                 data?.data?.fechaEntrega,
                 "Por definir",
@@ -459,7 +463,12 @@ const MecanicosSummary = ({
 
   const { user } = useAuth();
 
-  if (mecanicos.length === 0) return null;
+  if (mecanicos.length === 0)
+    return (
+      <span className=" font-light text-left">
+        No hay mecánicos asignados
+      </span>
+    );
 
   return (
     <ItemContenido
@@ -467,7 +476,7 @@ const MecanicosSummary = ({
       label="Asignado a"
       content={
         <div className="max-w-75 w-full flex flex-col gap-2 items-start justify-start">
-          {mecanicos.length ? (
+          {mecanicos.length > 0 ? (
             mecanicos.map((mecanico) => (
               <MecanicoItem
                 key={mecanico._id}
