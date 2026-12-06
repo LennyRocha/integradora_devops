@@ -1,0 +1,190 @@
+@import 'tailwindcss';
+
+/* Tailwind CSS v4 directive; allow it in CSS linters that do not recognize it. */
+/* stylelint-disable at-rule-no-unknown */
+@theme {
+  --color-primary-50: #fff1f2;
+  --color-primary-100: #ffe1e3;
+  --color-primary-200: #ffc8cb;
+  --color-primary-300: #ffa1a6;
+  --color-primary-400: #fe6b73;
+  --color-primary-500: #f73c46;
+  --color-primary-600: #e5202b;
+  /* Principal */
+  --color-primary-700: #c0151f;
+  --color-primary-800: #9f151d;
+  --color-primary-900: #84181e;
+  --color-primary-950: #48070b;
+
+  --color-background-50: #fafafa;
+  --color-background-100: #f3f4f6;
+  --color-background-200: #e2e5e9;
+  --color-background-300: #d2d5da;
+  --color-background-400: #9ca4af;
+  --color-background-500: #6c747f;
+  --color-background-600: #4d5560;
+  --color-background-700: #3b414a;
+  --color-background-800: #25282c;
+  --color-background-900: #111316;
+  /* Principal */
+  --color-background-950: #080a0c;
+
+  --color-surface-50: #f9fafb;
+  --color-surface-100: #f3f4f6;
+  --color-surface-200: #e5e7eb;
+  --color-surface-300: #d9dce1;
+  /* Principal */
+  --color-surface-400: #9ca3af;
+  --color-surface-500: #6b7180;
+  --color-surface-600: #4b5463;
+  --color-surface-700: #374051;
+  --color-surface-800: #1f2837;
+  --color-surface-900: #111727;
+  --color-surface-950: #030712;
+}
+
+@font-face {
+  font-family: 'Exo 2';
+  src: url('/fonts/Exo2.ttf') format('truetype');
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Exo 2';
+  src: url('/fonts/Exo2-Italic.ttf') format('truetype');
+  font-style: italic;
+  font-display: swap;
+}
+
+/* stylelint-enable at-rule-no-unknown */
+
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100dvw;
+  margin: 0 auto;
+  text-align: center;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+* {
+  box-sizing: border-box !important;
+}
+
+*::selection {
+  background: var(--color-primary-600);
+  color: var(--color-surface-50);
+}
+
+html,
+body {
+  font-family: 'Exo 2', sans-serif;
+  color: var(--color-surface-300);
+  background: var(--color-background-900);
+  overscroll-behavior: none;
+  margin: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary-600) transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  html,
+  body {
+    scroll-behavior: smooth;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance !important;
+}
+
+h1 {
+  font-size: clamp(2rem, calc(4vw + 1rem), 3rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, calc(3vw + 0.75rem), 2.25rem);
+}
+
+h3 {
+  font-size: clamp(1.5rem, calc(2.2vw + 0.6rem), 1.875rem);
+}
+
+h4 {
+  font-size: clamp(1.25rem, calc(1.5vw + 0.5rem), 1.5rem);
+}
+
+h5 {
+  font-size: clamp(1.125rem, calc(1vw + 0.4rem), 1.25rem);
+}
+
+h6 {
+  font-size: clamp(1rem, calc(0.7vw + 0.4rem), 1.125rem);
+}
+
+body,
+p {
+  font-size: clamp(0.95rem, calc(0.5vw + 0.7rem), 1rem);
+}
+
+small {
+  font-size: clamp(0.8rem, calc(0.3vw + 0.6rem), 0.875rem);
+}
+
+h1,
+h2 {
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+strong,
+b {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+
+.modal-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary-600) transparent;
+}
+
+.modal-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.modal-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--color-surface-600);
+  border-radius: 999px;
+}
+
+.modal-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-surface-500);
+}

@@ -1,0 +1,33 @@
+/* Empty column hint. */
+.tkb-list:not(:has(> li))::before {
+    content: "Sin órdenes";
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--color-surface-600);
+    border-radius: 0.25rem;
+    font-size: 0.8125rem;
+    color: var(--color-surface-600);
+}
+
+.tkb-list.active:not(:has(> li))::before {
+    content: "Sin órdenes";
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--color-primary-600);
+    border-radius: 0.25rem;
+    font-size: 0.8125rem;
+    color: var(--color-primary-600);
+}
+
+.tkb-list{
+    border: 1px solid transparent;
+}
+
+.tkb-list.active:has(> li) {
+    border: 1px solid var(--color-primary-600);
+    border-radius: 0.25rem;
+}
