@@ -75,14 +75,16 @@ const Modal: ModalComponent = ({
     const previousActiveElement = document.activeElement;
 
     const focusableElements =
-      modalRef.current?.querySelectorAll(
+      modalRef.current?.querySelectorAll<HTMLElement>(
         'button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])',
       );
 
     (focusableElements?.[0] ?? modalRef.current)?.focus();
 
     return () => {
-      (previousActiveElement as HTMLElement)?.focus();
+      (
+        previousActiveElement as HTMLElement | null
+      )?.focus();
     };
   }, [open]);
 
