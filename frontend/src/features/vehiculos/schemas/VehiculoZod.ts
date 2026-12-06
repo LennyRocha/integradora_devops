@@ -29,5 +29,3 @@ export const VehiculoZod = z.object({
 });
 
 export type VehiculoAddForm = z.infer<typeof VehiculoZod>;
-
-export type VehiculoUpdateForm = Partial<VehiculoAddForm>;

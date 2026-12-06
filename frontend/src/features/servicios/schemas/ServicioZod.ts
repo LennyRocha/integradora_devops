@@ -29,5 +29,3 @@ export const ServicioZod = z.object({
 });
 
 export type ServicioAddForm = z.infer<typeof ServicioZod>;
-
-export type ServicioUpdateForm = Partial<ServicioAddForm>;

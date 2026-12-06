@@ -11,18 +11,6 @@ import {
 } from "../errors/FallaRed";
 import type { ApiResponse } from "../types/ApiResponse";
 
-export const mensajes: Record<number, string> = {
-  400: "Petición incorrecta",
-  401: "No autorizado / sesión expirada",
-  403: "Acceso denegado",
-  404: "Recurso no encontrado",
-  409: "Conflicto con el estado actual del recurso",
-  500: "Error interno del servidor",
-  502: "Error de puerta de enlace",
-  503: "Servicio no disponible",
-  504: "Tiempo de espera agotado",
-};
-
 export function mapAxiosError(error: unknown): FallaRed {
   if (!axios.isAxiosError(error)) {
     return new ErrorDesconocido();
