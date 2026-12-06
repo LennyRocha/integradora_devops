@@ -20,6 +20,9 @@ import { SseModule } from './sse/sse.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { OrdenesModule } from './ordenes/ordenes.module';
 import { DiagnosticosModule } from './diagnosticos/diagnosticos.module';
+import { TipoVehiculoSchema } from './vehiculos/entity/tipo-vehiculo.schema';
+import { UsuarioSchema } from './usuarios/entity/usuario.schema';
+import { SeedService } from './seed.service';
 
 @Module({
   imports: [
@@ -44,6 +47,10 @@ import { DiagnosticosModule } from './diagnosticos/diagnosticos.module';
     MongooseModule.forRoot(
       process.env.MONGODB_URI || 'mongodb://localhost:27017/taller_db',
     ),
+    MongooseModule.forFeature([
+      { name: 'TipoVehiculo', schema: TipoVehiculoSchema },
+      { name: 'Usuario', schema: UsuarioSchema },
+    ]),
     AuthModule,
     UsuariosModule,
     MultimediaModule,
@@ -59,6 +66,7 @@ import { DiagnosticosModule } from './diagnosticos/diagnosticos.module';
   ],
   controllers: [AppController],
   providers: [
+    SeedService,
     ArgonPasswordHasher,
     {
       provide: APP_FILTER,

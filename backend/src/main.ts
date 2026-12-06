@@ -7,6 +7,7 @@ import formatErrors from './utils/format-dto-errors';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { apiReference } from '@scalar/nestjs-api-reference';
 import { NestExpressApplication } from '@nestjs/platform-express';
+import { SeedService } from './seed.service';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
@@ -63,6 +64,10 @@ async function bootstrap() {
     methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'QUERY', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   });
+
+  //Ejecución del seeding de datos iniciales
+  const seedService = app.get(SeedService);
+  await seedService.execute();
 
   // Configuración de proxy si la variable de entorno DEBUG es false
   if (process.env.DEBUG === 'false') {

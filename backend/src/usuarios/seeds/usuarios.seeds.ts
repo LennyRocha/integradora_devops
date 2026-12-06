@@ -39,3 +39,15 @@ export const UsuarioSeeds: Usuario[] = [
     status: true,
   },
 ];
+
+export const UsuarioSeed: Usuario = {
+  nombre: 'Administrador',
+  apellidoP: 'Del',
+  apellidoM: 'Taller',
+  telefono: '5551234566',
+  correo: 'admin@example.com',
+  contra:
+    '$argon2id$v=19$m=65536,t=3,p=4$2ZbvtecqIuYd7NeRv853Eg$KVIn5c5q4EPz2pMjogNPhOS6ANZXdBFTLQ5qpCLqzoE',
+  rol: Rol.ADMIN,
+  status: true,
+};
