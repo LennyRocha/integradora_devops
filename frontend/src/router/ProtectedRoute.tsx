@@ -17,7 +17,7 @@ export default function ProtectedRoute({
 }: Readonly<Props>) {
   const { isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     if (!isAuthenticated) {
       toast("¡Por favor inicia sesión!", {
         icon: "🔒",
