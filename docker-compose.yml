@@ -54,7 +54,7 @@ services:
       - integradora-net-test
 
 networks:
-  integradora-net:
+  integradora-net-test:
     external: true
 
 volumes:
