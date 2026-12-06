@@ -3,7 +3,7 @@ name: taller-test
 services:
   taller-back-test:
     image: taller-backend:v1.0
-    container_name: taller-backend
+    container_name: taller-backend-test
     restart: unless-stopped
     build:
       context: ./backend
@@ -28,7 +28,7 @@ services:
 
   taller-front-test:
     image: taller-frontend:v1.0
-    container_name: taller-frontend
+    container_name: taller-frontend-test
     restart: unless-stopped
     build:
       context: ./frontend
@@ -41,7 +41,7 @@ services:
 
   mongo-test:
     image: mongo:8
-    container_name: mongo-db
+    container_name: mongo-db-test
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
       MONGO_INITDB_ROOT_PASSWORD: root
