@@ -1,7 +1,7 @@
-name: taller
+name: taller-test
 
 services:
-  taller-back:
+  taller-back-test:
     image: taller-backend:v1.0
     container_name: taller-backend
     restart: unless-stopped
@@ -20,10 +20,11 @@ services:
       CLOUDINARY_API_SECRET: ${ENV_BACKEND_CLOUDINARY_API_SECRET}
       JWT_PRIVATE_KEY: ${ENV_BACKEND_JWT_PRIVATE_KEY}
       JWT_PUBLIC_KEY: ${ENV_BACKEND_JWT_PUBLIC_KEY}
+      FRONTEND_URL: ${ENV_FRONTEND_URL}
     ports:
-      - "3000:3000"
+      - "${ENV_BACKEND_PORT}:3000"
     networks:
-      - integradora-net
+      - integradora-net-test
 
   taller-front:
     image: taller-frontend:v1.0
@@ -34,11 +35,11 @@ services:
       args:
         VITE_API_URL: ${ENV_API_URL}
     ports:
-      - "5173:80"
+      - "${ENV_FRONTEND_PORT}:80"
     networks:
-      - integradora-net
+      - integradora-net-test
 
-  mongo:
+  mongo-test:
     image: mongo:8
     container_name: mongo-db
     environment:
@@ -46,11 +47,11 @@ services:
       MONGO_INITDB_ROOT_PASSWORD: root
     restart: unless-stopped
     ports:
-      - "27017:27017"
+      - "27018:27017"
     volumes:
       - mongo-data:/data/db
     networks:
-      - integradora-net
+      - integradora-net-test
 
 networks:
   integradora-net:
