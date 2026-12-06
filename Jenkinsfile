@@ -4,7 +4,7 @@ pipeline{
     environment {
         COMPOSE_PROJECT_NAME='taller'
         COMPOSE_FILE='docker-compose.yml'
-        ENV_FILE=credentials("taller-env")
+        ENV_FILE=credentials("taller-env-test")
     }
 
     stages{
