@@ -26,7 +26,7 @@ services:
     networks:
       - integradora-net-test
 
-  taller-front:
+  taller-front-test:
     image: taller-frontend:v1.0
     container_name: taller-frontend
     restart: unless-stopped
@@ -49,7 +49,7 @@ services:
     ports:
       - "27018:27017"
     volumes:
-      - mongo-data:/data/db
+      - mongo-data-test:/data/db
     networks:
       - integradora-net-test
 
@@ -58,4 +58,4 @@ networks:
     external: true
 
 volumes:
-  mongo-data:
+  mongo-data-test:
