@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call */
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
@@ -7,9 +6,10 @@ import { ValidationError } from 'class-validator';
 import formatErrors from './utils/format-dto-errors';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { apiReference } from '@scalar/nestjs-api-reference';
+import { NestExpressApplication } from '@nestjs/platform-express';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
   const port = process.env.PORT ?? 3003;
 
   app.useGlobalPipes(
@@ -49,16 +49,28 @@ async function bootstrap() {
     }),
   );
 
-  // CORS: solo aceptamos el origen del api-gateway (allowlist).
-  const devOrigins = ['http://127.0.0.1:2000', 'http://localhost:5173'];
-  const origin = process.env.DEBUG === 'true' ? '*' : process.env.FRONTEND_URL;
+  // CORS: solo aceptamos el origen del frontend, y localhost para desarrollo
+  const devOrigins = ['http://localhost:5173'];
+  const prodOrigins =
+    process.env.DEBUG === 'true'
+      ? ['*']
+      : [process.env.FRONTEND_URL, ...devOrigins].filter(
+          (origin): origin is string => Boolean(origin),
+        );
+
   app.enableCors({
-    origin: [origin, ...devOrigins],
+    origin: [...prodOrigins, ...devOrigins],
     methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'QUERY', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   });
 
+  // Configuración de proxy si la variable de entorno DEBUG es false
+  if (process.env.DEBUG === 'false') {
+    app.set('trust proxy', 1);
+  }
+
   await app.listen(port, () => {
+    console.log(`DEBUG: ${process.env.DEBUG}`);
     console.log(`Servidor escuchando en http://localhost:${port}`);
     console.log(`Scalar docs en http://localhost:${port}/docs`);
     console.log(`OpenAPI JSON en http://localhost:${port}/api-json`);
