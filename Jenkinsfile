@@ -2,7 +2,7 @@ pipeline{
     agent any
 
     environment {
-        COMPOSE_PROJECT_NAME='taller'
+        COMPOSE_PROJECT_NAME='taller-test'
         COMPOSE_FILE='docker-compose.yml'
         ENV_FILE=credentials("taller-env-test")
     }
