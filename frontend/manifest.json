@@ -19,7 +19,8 @@
   "display": "standalone",
   "dir": "auto",
   "lang": "es-MX",
-  "start_url": ".",
+  "start_url": "/taller/",
+  "scope": "/taller/",
   "description": "Aplicación web para la gestión de un taller mecánico",
   "name": "Taller mecánico El chino",
   "short_name": "El chino"
