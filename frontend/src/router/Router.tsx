@@ -28,7 +28,7 @@ import {
 
 export default function AppRouter() {
   return (
-    <BrowserRouter basename="/taller">
+    <BrowserRouter basename="/taller/test">
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/perfil" element={<Perfil />} />

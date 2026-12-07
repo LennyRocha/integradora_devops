@@ -5,7 +5,7 @@ const useGoBack = () => {
   const navigate = useNavigate();
 
   const handleGoBack = async () => {
-    const path = location.state?.from || "/taller/";
+    const path = location.state?.from || "/taller/test/";
     await navigate(path);
   };
 
