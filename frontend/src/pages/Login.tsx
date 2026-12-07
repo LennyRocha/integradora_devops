@@ -163,13 +163,6 @@ export default function Login() {
               </p>
             )}
           </form>
-          <CustomLink
-            to={"/forgot-password"}
-            disabled={mutation.isPending}
-            classN="mx-auto"
-          >
-            ¿Olvidaste tu contraseña?
-          </CustomLink>
         </article>
       </section>
     </main>
