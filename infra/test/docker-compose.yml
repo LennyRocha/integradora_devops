@@ -10,7 +10,7 @@ services:
     environment:
       NODE_ENV: production
       DEBUG: false
-      PORT: ${ENV_BACKEND_PORT}
+      PORT: 3000
       MONGODB_URI: ${ENV_BACKEND_MONGODB_URI}
       JWT_ISSUER: ${ENV_BACKEND_JWT_ISSUER}
       JWT_SECRET: ${ENV_BACKEND_JWT_SECRET}
