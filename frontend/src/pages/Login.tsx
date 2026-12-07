@@ -89,7 +89,7 @@ export default function Login() {
     <main className="w-full min-h-screen flex flex-row justify-center items-center">
       <section className="flex-1 h-screen bg-background-50 max-lg:hidden">
         <img
-          src="/taller/test/banner.jpg"
+          src="/taller/banner.jpg"
           alt="logo"
           className="w-full h-full object-cover"
           draggable={false}
@@ -99,7 +99,7 @@ export default function Login() {
         <article className=" max-w-md m-auto p-4 w-full flex flex-col space-y-4">
           <div className="mx-auto">
             <img
-              src="/taller/test/favicon.svg"
+              src="/taller/favicon.svg"
               alt="logo"
               className="w-48 max-lg:w-48 object-cover"
               draggable={false}
