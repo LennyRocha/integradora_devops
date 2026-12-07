@@ -1,0 +1,66 @@
+.users-table .rdt_Pagination select {
+    appearance: none;
+    background-color: var(--color-background-800) !important;
+    color: var(--color-surface-300) !important;
+    border: 1px solid var(--color-background-700);
+    border-radius: 6px;
+    padding: 7px 28px 7px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    outline: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 7px center;
+    background-size: 14px;
+}
+
+.users-table .rdt_Pagination select:hover {
+    border-color: var(--color-primary-500);
+}
+
+.users-table .rdt_Pagination select:focus {
+    border-color: var(--color-primary-500);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary-500) 20%, transparent) !important;
+}
+
+.users-table .rdt_Pagination select option {
+    background-color: var(--color-background-800) !important;
+    color: var(--color-surface-300);
+}
+
+.users-table .rdt_Pagination select {
+    appearance: none;
+    background-color: var(--color-background-800) !important;
+    color: var(--color-surface-300) !important;
+    border: 1px solid var(--color-background-700) !important;
+    border-radius: 6px;
+    padding: 7px 28px 7px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    outline: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 7px center;
+    background-size: 14px;
+}
+
+.users-table .rdt_Pagination select:hover {
+    border-color: var(--color-primary-500);
+}
+
+.users-table .rdt_Pagination select:focus {
+    border-color: var(--color-primary-500);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary-500) 20%, transparent);
+}
+
+.users-table .rdt_Pagination select option {
+    background-color: var(--color-background-800);
+    color: var(--color-surface-300);
+}
+
+.users-table .rdt_TableRow:hover {
+    background-color: var(--color-background-800) !important;
+    color: var(--color-surface-100) !important;
+}
