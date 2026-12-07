@@ -3,7 +3,7 @@ pipeline{
 
     environment {
         COMPOSE_PROJECT_NAME='taller-test'
-        COMPOSE_FILE='docker-compose.yml'
+        COMPOSE_FILE='infra/test/docker-compose.yml'
         ENV_FILE=credentials("taller-env-test")
     }
 
