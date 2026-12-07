@@ -89,7 +89,7 @@ export default function Login() {
     <main className="w-full min-h-screen flex flex-row justify-center items-center">
       <section className="flex-1 h-screen bg-background-50 max-lg:hidden">
         <img
-          src="/banner.jpg"
+          src="/taller/test/banner.jpg"
           alt="logo"
           className="w-full h-full object-cover"
           draggable={false}

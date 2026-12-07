@@ -28,7 +28,7 @@ export default function AdminSidebar() {
     >
       <div className="w-full flex gap-2 items-center justify-start">
         <img
-          src="/favicon.svg"
+          src="/taller/test/favicon.svg"
           alt="logo"
           className="w-13 object-cover"
         />
