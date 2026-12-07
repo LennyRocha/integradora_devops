@@ -99,7 +99,7 @@ export default function Login() {
         <article className=" max-w-md m-auto p-4 w-full flex flex-col space-y-4">
           <div className="mx-auto">
             <img
-              src="/taller/favicon.svg"
+              src="/taller/test/favicon.svg"
               alt="logo"
               className="w-48 max-lg:w-48 object-cover"
               draggable={false}

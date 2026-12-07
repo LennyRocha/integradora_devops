@@ -53,7 +53,7 @@ export default function RecepcionHeader({
     <header className="w-full flex justify-between items-center p-4 shrink-0 h-fit border-b border-surface-800">
       <div className="flex gap-2 items-center justify-start">
         <img
-          src="/taller/favicon.svg"
+          src="/taller/test/favicon.svg"
           alt="logo"
           className="w-13 object-cover"
         />

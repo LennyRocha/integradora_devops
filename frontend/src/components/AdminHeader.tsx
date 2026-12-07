@@ -84,7 +84,7 @@ export default function AdminHeader({
       </Button>
       <div className="flex gap-2 items-center justify-start min-md:hidden">
         <img
-          src="/taller/favicon.svg"
+          src="/taller/test/favicon.svg"
           alt="logo"
           className="w-13 object-cover"
         />

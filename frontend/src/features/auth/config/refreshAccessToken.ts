@@ -15,8 +15,8 @@ const closeSession = () => {
   localStorage.removeItem("refresh_token");
   localStorage.removeItem("user");
 
-  window.history.replaceState(null, "", "/taller/");
-  window.location.href = "/taller/";
+  window.history.replaceState(null, "", "/taller/test/");
+  window.location.href = "/taller/test/";
 
   toast("¡Sesión expirada!", {
     icon: "🔒",
