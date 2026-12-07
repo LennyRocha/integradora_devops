@@ -2,7 +2,6 @@ import Button from "../ui/Button";
 import toast from "react-hot-toast";
 import { LargeInput } from "../ui/Inputs";
 import React from "react";
-import CustomLink from "../ui/Link";
 import useLoginForm from "../features/auth/forms/LoginForm";
 import type { LoginForm } from "../features/auth/schemas/LoginZod";
 import { useMutation } from "@tanstack/react-query";
