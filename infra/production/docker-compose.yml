@@ -6,7 +6,7 @@ services:
     container_name: taller-backend
     restart: unless-stopped
     build:
-      context: ./backend
+      context: ../../backend
     environment:
       NODE_ENV: production
       DEBUG: false
@@ -31,7 +31,7 @@ services:
     container_name: taller-frontend
     restart: unless-stopped
     build:
-      context: ./frontend
+      context: ../../frontend
       args:
         VITE_API_URL: ${ENV_API_URL}
     ports:
