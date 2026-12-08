@@ -67,6 +67,11 @@ export default function NewClienteModal({
         })
         .catch(console.error);
       client
+        .invalidateQueries({
+          queryKey: ["dashboard"],
+        })
+        .catch(console.error);
+      client
         .invalidateQueries({ queryKey: ["clientes"] })
         .then(() => {
           toast.success(`!${response.data.message}!`);
