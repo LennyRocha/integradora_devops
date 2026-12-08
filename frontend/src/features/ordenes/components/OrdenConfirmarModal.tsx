@@ -38,6 +38,11 @@ export default function OrdenConfirmarModal({
           toast.success(`!${response.data.message}!`);
         })
         .catch(console.error);
+      client
+        .invalidateQueries({
+          queryKey: ["dashboard"],
+        })
+        .catch(console.error);
     },
     onError: (error: FallaRed) => {
       toast.error(`!${error.message}!`);

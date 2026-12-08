@@ -31,6 +31,11 @@ export default function StatusClienteDialog({
         })
         .catch(console.error);
       client
+        .invalidateQueries({
+          queryKey: ["dashboard"],
+        })
+        .catch(console.error);
+      client
         .invalidateQueries({ queryKey: ["clientes"] })
         .then(() => {
           close();
