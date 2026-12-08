@@ -84,6 +84,11 @@ export default function OrdenNewPage({
     },
     onSuccess: (response) => {
       client
+        .invalidateQueries({
+          queryKey: ["dashboard"],
+        })
+        .catch(console.error);
+      client
         .invalidateQueries({ queryKey: ["ordenes"] })
         .then(() => {
           toast.success(`!${response.data.message}!`);

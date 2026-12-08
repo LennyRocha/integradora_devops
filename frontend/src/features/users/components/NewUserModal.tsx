@@ -70,6 +70,11 @@ export default function NewUsuarioModal({
     },
     onSuccess: (response) => {
       client
+        .invalidateQueries({
+          queryKey: ["dashboard"],
+        })
+        .catch(console.error);
+      client
         .invalidateQueries({ queryKey: ["usuarios"] })
         .then(() => {
           toast.success(`!${response.data.message}!`);
