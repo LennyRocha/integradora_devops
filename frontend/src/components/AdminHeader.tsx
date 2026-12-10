@@ -16,6 +16,8 @@ import apiProtected from "../api/ApiProtected";
 import type { FallaRed } from "../errors/FallaRed";
 import toast from "react-hot-toast";
 
+const base = import.meta.env.VITE_FRONTEND_BASE;
+
 type Props = {
   setSidebarOpen: React.Dispatch<
     React.SetStateAction<boolean>
@@ -84,7 +86,7 @@ export default function AdminHeader({
       </Button>
       <div className="flex gap-2 items-center justify-start min-md:hidden">
         <img
-          src="/taller/test/favicon.svg"
+          src={`${base}favicon.svg`}
           alt="logo"
           className="w-13 object-cover"
         />

@@ -17,6 +17,8 @@ type Props = {
   dropdownVisible: boolean;
 };
 
+const base = import.meta.env.VITE_FRONTEND_BASE;
+
 export default function MecanicoHeader({
   setDropdownVisible,
   dropdownVisible,
@@ -53,7 +55,7 @@ export default function MecanicoHeader({
     <header className="w-full flex justify-between items-center p-4 shrink-0 h-fit border-b border-surface-800">
       <div className="flex gap-2 items-center justify-start">
         <img
-          src="/taller/test/favicon.svg"
+          src={`${base}favicon.svg`}
           alt="logo"
           className="w-13 object-cover"
         />
