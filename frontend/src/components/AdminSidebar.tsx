@@ -11,6 +11,8 @@ import {
 import SidebarItem from "../ui/SidebarItem";
 import { useLocation, useNavigate } from "react-router-dom";
 
+const base = import.meta.env.VITE_FRONTEND_BASE;
+
 export default function AdminSidebar() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -28,7 +30,7 @@ export default function AdminSidebar() {
     >
       <div className="w-full flex gap-2 items-center justify-start">
         <img
-          src="/taller/favicon.svg"
+          src={`${base}favicon.svg`}
           alt="logo"
           className="w-13 object-cover"
         />

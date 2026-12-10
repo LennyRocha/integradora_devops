@@ -6,6 +6,7 @@ import { ErrorAutenticacion } from "../../../errors/FallaRed";
 import toast from "react-hot-toast";
 
 const url = import.meta.env.VITE_API_URL;
+const base = import.meta.env.VITE_FRONTEND_BASE;
 
 // Evita renovaciones simultáneas.
 let refreshPromise: Promise<string> | null = null;
@@ -15,8 +16,8 @@ const closeSession = () => {
   localStorage.removeItem("refresh_token");
   localStorage.removeItem("user");
 
-  window.history.replaceState(null, "", "/taller/");
-  window.location.href = "/taller/";
+  window.history.replaceState(null, "", base);
+  window.location.href = base;
 
   toast("¡Sesión expirada!", {
     icon: "🔒",

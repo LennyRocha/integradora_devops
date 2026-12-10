@@ -26,9 +26,11 @@ import {
   ServerErrorPage,
 } from "../pages/ErrorPages";
 
+const base = import.meta.env.VITE_FRONTEND_BASE;
+
 export default function AppRouter() {
   return (
-    <BrowserRouter basename="/taller">
+    <BrowserRouter basename={base}>
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/perfil" element={<Perfil />} />
