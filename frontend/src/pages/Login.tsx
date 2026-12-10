@@ -98,7 +98,7 @@ export default function Login() {
       </section>
       <section className="flex-1">
         <article className=" max-w-md m-auto p-4 w-full flex flex-col space-y-4">
-          <div className="mx-auto">
+          {/* <div className="mx-auto">
             <img
               src={`${base}favicon.svg`}
               alt="logo"
@@ -106,7 +106,7 @@ export default function Login() {
               draggable={false}
             />
           </div>
-          <h2>Iniciar sesión</h2>
+          <h2>Iniciar sesión</h2> */}
           <form
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col space-y-2"
